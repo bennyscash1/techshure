@@ -5,7 +5,10 @@ import { useLang } from '../i18n';
 
 /*
  * Home hero art: tangled lines flow into Hezki, the Tech-shure robot (the clean render, no orbit rings), and
- * leave it as 3 clean parallel lines. The lines are drawn first and Hezki on top, so they disappear into its body.
+ * leave it as 3 clean parallel lines. The full lines are drawn under Hezki so they aim at its chest. A second copy of
+ * the same lines is drawn on top of Hezki, but only across the chest band and only near the sides of the body, fading
+ * out toward the middle. So the tangle visibly enters the body on one side and the 3 lines come out the other side.
+ * A small, faint cyan glow marks the entry and exit points.
  *
  * Layout is drawn once in the Hebrew (RTL) direction: the tangle enters from the right and the order exits to the
  * left. On /en only the lines layer is mirrored (chaos from the left, order to the right); the robot is never flipped.
@@ -51,6 +54,28 @@ const CHAOS_Y0 = srcY(1035);
 const CHAOS_DY = srcY(1165) - CHAOS_Y0;
 const ORDER_START_X = srcX(475);
 const ORDER_Y = [srcY(1040), srcY(1100), srcY(1160)];
+
+// Front copy of the lines: kept to the chest band (source y 985 to 1215, below the neck and above the gaps between
+// arms and torso) and to the body width (source x 130 to 960). It is fully visible at the body edges and gone at
+// source x 430 to 660, so the middle of the chest stays clean. Symmetric around x 545, so it also fits the /en mirror.
+const FRONT_X0 = srcX(130);
+const FRONT_X1 = srcX(960);
+const FRONT_Y0 = srcY(985);
+const FRONT_Y1 = srcY(1215);
+const frontStops: [number, number][] = [
+  [130, 0],
+  [175, 1],
+  [330, 1],
+  [430, 0],
+  [660, 0],
+  [760, 1],
+  [915, 1],
+  [960, 0],
+];
+// Entry and exit glow, at the body edge on the line band (RTL: chaos enters on the right, order leaves on the left).
+const GLOW_Y = srcY(1100);
+const GLOW_IN_X = srcX(905);
+const GLOW_OUT_X = srcX(185);
 
 const VIEW_WIDE = { x: 0, y: 0, w: W, h: H };
 const VIEW_NARROW = { x: 290, y: 20, w: 620, h: 380 };
@@ -159,7 +184,10 @@ export function HeroOrder() {
   const [robotSrc] = useState(() => (media('(min-resolution: 2.5dppx)') ? hezki2x : hezki));
   const boxRef = useRef<HTMLDivElement>(null);
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
+  const frontRefs = useRef<(SVGPathElement | null)[]>([]);
   const exitRef = useRef<SVGGElement>(null);
+  const frontExitRef = useRef<SVGGElement>(null);
+  const glowRef = useRef<SVGGElement>(null);
   // Animation state lives in a ref so frames never re-render React.
   const anim = useRef({ clock: 0, order: 0, from: 0, to: 0, start: 0, dur: 0, raf: 0, last: 0, visible: true, kick: () => {}, focusOrdered: false, lastPointer: '' });
 
@@ -178,8 +206,15 @@ export function HeroOrder() {
     const touch = media('(hover: none)');
 
     const draw = () => {
-      STRANDS.forEach((s, i) => pathRefs.current[i]?.setAttribute('d', pathD(s, st.clock, st.order)));
-      exitRef.current?.setAttribute('opacity', (0.78 + 0.22 * st.order).toFixed(3));
+      STRANDS.forEach((s, i) => {
+        const d = pathD(s, st.clock, st.order);
+        pathRefs.current[i]?.setAttribute('d', d);
+        frontRefs.current[i]?.setAttribute('d', d);
+      });
+      const exitOpacity = (0.78 + 0.22 * st.order).toFixed(3);
+      exitRef.current?.setAttribute('opacity', exitOpacity);
+      frontExitRef.current?.setAttribute('opacity', exitOpacity);
+      glowRef.current?.setAttribute('opacity', (0.55 + 0.45 * st.order).toFixed(3));
     };
 
     const frame = (now: number) => {
@@ -276,7 +311,37 @@ export function HeroOrder() {
 
   const vb = narrow ? VIEW_NARROW : VIEW_WIDE;
   const fadeW = vb.w * 0.2;
-  const ids = { mask: `ho-mask-${uid}`, fade: `ho-fade-${uid}` };
+  const ids = {
+    mask: `ho-mask-${uid}`,
+    fade: `ho-fade-${uid}`,
+    frontX: `ho-fx-${uid}`,
+    frontY: `ho-fy-${uid}`,
+    frontMask: `ho-fm-${uid}`,
+    frontBand: `ho-fb-${uid}`,
+    glow: `ho-glow-${uid}`,
+  };
+  const flip = dir === 'ltr' ? `matrix(-1 0 0 1 ${W} 0)` : undefined;
+  const exitLines = (
+    <>
+      <path d={`M${ORDER_START_X} ${ORDER_Y[0]}H${vb.x - 10}`} stroke="var(--navy)" />
+      <path d={`M${ORDER_START_X} ${ORDER_Y[1]}H${vb.x - 10}`} stroke="var(--blue)" />
+      <path d={`M${ORDER_START_X} ${ORDER_Y[2]}H${vb.x - 10}`} stroke="var(--cyan)" />
+    </>
+  );
+  const strandPaths = (refs: typeof pathRefs) =>
+    STRANDS.map((s, i) => (
+      <path
+        key={i}
+        ref={(el) => {
+          refs.current[i] = el;
+        }}
+        d={pathD(s, clock, order)}
+        stroke={s.color}
+        strokeOpacity={s.opacity}
+        strokeWidth={s.width.toFixed(2)}
+      />
+    ));
+  const glowAt = (x: number) => <ellipse cx={x.toFixed(1)} cy={GLOW_Y.toFixed(1)} rx="13" ry="17" fill={`url(#${ids.glow})`} />;
   const order = anim.current.order;
   const clock = anim.current.clock;
 
@@ -306,29 +371,51 @@ export function HeroOrder() {
           <mask id={ids.mask} maskUnits="userSpaceOnUse" x={vb.x} y={vb.y} width={vb.w} height={vb.h}>
             <rect x={vb.x} y={vb.y} width={vb.w} height={vb.h} fill={`url(#${ids.fade})`} />
           </mask>
+          <linearGradient id={ids.frontX} gradientUnits="userSpaceOnUse" x1={FRONT_X0} y1="0" x2={FRONT_X1} y2="0">
+            {frontStops.map(([x, o]) => (
+              <stop key={x} offset={((srcX(x) - FRONT_X0) / (FRONT_X1 - FRONT_X0)).toFixed(4)} stopColor="#fff" stopOpacity={o} />
+            ))}
+          </linearGradient>
+          <linearGradient id={ids.frontY} gradientUnits="userSpaceOnUse" x1="0" y1={FRONT_Y0} x2="0" y2={FRONT_Y1}>
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.12" stopColor="#fff" stopOpacity="1" />
+            <stop offset="0.88" stopColor="#fff" stopOpacity="1" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <mask id={ids.frontMask} maskUnits="userSpaceOnUse" x={FRONT_X0} y={FRONT_Y0} width={FRONT_X1 - FRONT_X0} height={FRONT_Y1 - FRONT_Y0}>
+            <rect x={FRONT_X0} y={FRONT_Y0} width={FRONT_X1 - FRONT_X0} height={FRONT_Y1 - FRONT_Y0} fill={`url(#${ids.frontX})`} />
+          </mask>
+          <mask id={ids.frontBand} maskUnits="userSpaceOnUse" x={FRONT_X0} y={FRONT_Y0} width={FRONT_X1 - FRONT_X0} height={FRONT_Y1 - FRONT_Y0}>
+            <rect x={FRONT_X0} y={FRONT_Y0} width={FRONT_X1 - FRONT_X0} height={FRONT_Y1 - FRONT_Y0} fill={`url(#${ids.frontY})`} />
+          </mask>
+          <radialGradient id={ids.glow}>
+            <stop offset="0" stopColor="var(--cyan)" stopOpacity="0.32" />
+            <stop offset="1" stopColor="var(--cyan)" stopOpacity="0" />
+          </radialGradient>
         </defs>
         <g mask={`url(#${ids.mask})`}>
-          <g transform={dir === 'ltr' ? `matrix(-1 0 0 1 ${W} 0)` : undefined} fill="none" strokeLinecap="round">
-            {STRANDS.map((s, i) => (
-              <path
-                key={i}
-                ref={(el) => {
-                  pathRefs.current[i] = el;
-                }}
-                d={pathD(s, clock, order)}
-                stroke={s.color}
-                strokeOpacity={s.opacity}
-                strokeWidth={s.width.toFixed(2)}
-              />
-            ))}
+          <g transform={flip} fill="none" strokeLinecap="round">
+            {strandPaths(pathRefs)}
             <g ref={exitRef} opacity={0.78 + 0.22 * order} strokeWidth="3.5">
-              <path d={`M${ORDER_START_X} ${ORDER_Y[0]}H${vb.x - 10}`} stroke="var(--navy)" />
-              <path d={`M${ORDER_START_X} ${ORDER_Y[1]}H${vb.x - 10}`} stroke="var(--blue)" />
-              <path d={`M${ORDER_START_X} ${ORDER_Y[2]}H${vb.x - 10}`} stroke="var(--cyan)" />
+              {exitLines}
             </g>
           </g>
         </g>
         <image href={robotSrc} x={ROBOT_X.toFixed(1)} y={ROBOT_Y} width={ROBOT_W.toFixed(1)} height={ROBOT_H} />
+        <g mask={`url(#${ids.frontBand})`}>
+          <g mask={`url(#${ids.frontMask})`}>
+            <g transform={flip} fill="none" strokeLinecap="round">
+              {strandPaths(frontRefs)}
+              <g ref={frontExitRef} opacity={0.78 + 0.22 * order} strokeWidth="3.5">
+                {exitLines}
+              </g>
+            </g>
+          </g>
+        </g>
+        <g ref={glowRef} transform={flip} opacity={0.55 + 0.45 * order}>
+          {glowAt(GLOW_IN_X)}
+          {glowAt(GLOW_OUT_X)}
+        </g>
       </svg>
     </div>
   );
