@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react';
-import hezki from '../assets/emblem.webp';
+import hezki from '../assets/hezki-clean.webp';
+import hezki2x from '../assets/hezki-clean@2x.webp';
 import { useLang } from '../i18n';
 
 /*
- * Home hero art: tangled lines flow into Hezki, the Tech-shure robot (the brand emblem, orbit rings included), and
+ * Home hero art: tangled lines flow into Hezki, the Tech-shure robot (the clean render, no orbit rings), and
  * leave it as 3 clean parallel lines. The lines are drawn first and Hezki on top, so they disappear into its body.
  *
  * Layout is drawn once in the Hebrew (RTL) direction: the tangle enters from the right and the order exits to the
@@ -28,23 +29,28 @@ const W = 1200;
 const H = 420;
 const MID = W / 2;
 
-// Hezki emblem (360 x 360 RGBA source) drawn at its own size, centred, so it stays sharp. Its torso is centred on
-// the source x = 180, which lands on MID, so the mirrored /en lines hit the body too.
-const ROBOT_SIZE = 360;
-const ROBOT_X = MID - ROBOT_SIZE / 2;
-const ROBOT_Y = 30;
+// Hezki (clean render, 1090 x 1562 RGBA source, measured on the full size file) drawn centred and almost the full
+// viewBox height. The body is centred on the source x = 545, which lands on MID, so the mirrored /en lines hit the
+// body too. The 800px file covers up to 2x screens at this size; denser screens get the full size file.
+const SRC_W = 1090;
+const SRC_H = 1562;
+const ROBOT_H = 396;
+const ROBOT_W = (ROBOT_H * SRC_W) / SRC_H;
+const ROBOT_X = MID - ROBOT_W / 2;
+const ROBOT_Y = 12;
 // Source pixel -> viewBox.
-const srcX = (x: number) => ROBOT_X + (x * ROBOT_SIZE) / 360;
-const srcY = (y: number) => ROBOT_Y + (y * ROBOT_SIZE) / 360;
+const srcX = (x: number) => ROBOT_X + (x * ROBOT_H) / SRC_H;
+const srcY = (y: number) => ROBOT_Y + (y * ROBOT_H) / SRC_H;
 
-// Where the lines meet Hezki, all hidden behind its body. In the source the torso and arms are solid from about
-// x 92 to 220 between y 238 and 276; the points sit at x 160 and 200, 20 px either side of the centre, so after the
-// /en mirror they swap places and are still inside the body.
-const CHAOS_END_X = srcX(200);
-const CHAOS_Y0 = srcY(240);
-const CHAOS_DY = srcY(272) - CHAOS_Y0;
-const ORDER_START_X = srcX(160);
-const ORDER_Y = [srcY(238), srcY(257), srcY(276)];
+// Where the lines meet Hezki, all hidden behind its body. In the source the shoulders, upper arms and torso form one
+// solid band from about x 90 to 1000 between y 1030 and 1170 (lower down there are gaps between arms and torso that
+// would show the lines). The points sit at x 475 and 615, 70 px either side of the centre, so after the /en mirror
+// they swap places and are still inside the body.
+const CHAOS_END_X = srcX(615);
+const CHAOS_Y0 = srcY(1035);
+const CHAOS_DY = srcY(1165) - CHAOS_Y0;
+const ORDER_START_X = srcX(475);
+const ORDER_Y = [srcY(1040), srcY(1100), srcY(1160)];
 
 const VIEW_WIDE = { x: 0, y: 0, w: W, h: H };
 const VIEW_NARROW = { x: 290, y: 20, w: 620, h: 380 };
@@ -117,7 +123,7 @@ function buildStrands(): Strand[] {
       return j % 2 === 1 ? clampY(nv) : nv;
     });
     // Order: one straight line from the edge into the robot, the strands almost parallel.
-    const oy0 = 238 + (i * 96) / (n - 1);
+    const oy0 = CHAOS_Y0 + CHAOS_DY / 2 - 48 + (i * 96) / (n - 1);
     const o: Pts = [];
     for (let k = 0; k < NUMS / 2; k++) {
       const t = k / (NUMS / 2 - 1);
@@ -150,6 +156,7 @@ export function HeroOrder() {
   const { t, dir } = useLang();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const [narrow, setNarrow] = useState(() => media('(max-width: 640px)'));
+  const [robotSrc] = useState(() => (media('(min-resolution: 2.5dppx)') ? hezki2x : hezki));
   const boxRef = useRef<HTMLDivElement>(null);
   const pathRefs = useRef<(SVGPathElement | null)[]>([]);
   const exitRef = useRef<SVGGElement>(null);
@@ -321,7 +328,7 @@ export function HeroOrder() {
             </g>
           </g>
         </g>
-        <image href={hezki} x={ROBOT_X} y={ROBOT_Y} width={ROBOT_SIZE} height={ROBOT_SIZE} />
+        <image href={robotSrc} x={ROBOT_X.toFixed(1)} y={ROBOT_Y} width={ROBOT_W.toFixed(1)} height={ROBOT_H} />
       </svg>
     </div>
   );
