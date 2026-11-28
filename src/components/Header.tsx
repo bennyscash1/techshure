@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { NAV } from '../data/site';
+import { BLOG_UI } from '../blog/ui';
 import { switchPath, useLang } from '../i18n';
 import { Brand } from './Blocks';
 import { Icon } from './Icon';
@@ -23,7 +24,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
-  const { t, lp } = useLang();
+  const { lang, t, lp } = useLang();
   const progress = useScrollProgress<HTMLSpanElement>();
 
   useEffect(() => setOpen(false), [pathname]);
@@ -52,6 +53,12 @@ export function Header() {
               {t.nav[item.key]}
             </NavLink>
           ))}
+          {/* The blog is Hebrew only for now. */}
+          {lang === 'he' && (
+            <NavLink to="/blog" className="nav-link">
+              {BLOG_UI.nav}
+            </NavLink>
+          )}
           <LangSwitch className="nav-lang-mobile" />
           <Link to={{ pathname, hash: '#contact' }} className="btn btn-primary nav-cta-mobile">
             {t.nav.contact}
