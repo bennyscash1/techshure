@@ -1,9 +1,10 @@
 import { useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from 'react';
-import robot from '../assets/hero-robot.webp';
+import hezki from '../assets/emblem.webp';
 import { useLang } from '../i18n';
 
 /*
- * Home hero art: tangled lines flow into the Tech-shure robot and leave it as 3 clean parallel lines.
+ * Home hero art: tangled lines flow into Hezki, the Tech-shure robot (the brand emblem, orbit rings included), and
+ * leave it as 3 clean parallel lines. The lines are drawn first and Hezki on top, so they disappear into its body.
  *
  * Layout is drawn once in the Hebrew (RTL) direction: the tangle enters from the right and the order exits to the
  * left. On /en only the lines layer is mirrored (chaos from the left, order to the right); the robot is never flipped.
@@ -27,19 +28,26 @@ const W = 1200;
 const H = 420;
 const MID = W / 2;
 
-// Robot image (640 x 702 source) placed so its body (not the outstretched arm) sits on the center line.
-const ROBOT_H = 350;
-const ROBOT_W = (640 * ROBOT_H) / 702;
-const ROBOT_X = MID - 402 * (ROBOT_H / 702);
-const ROBOT_Y = 34;
+// Hezki emblem (360 x 360 RGBA source) drawn at its own size, centred, so it stays sharp. Its torso is centred on
+// the source x = 180, which lands on MID, so the mirrored /en lines hit the body too.
+const ROBOT_SIZE = 360;
+const ROBOT_X = MID - ROBOT_SIZE / 2;
+const ROBOT_Y = 30;
+// Source pixel -> viewBox.
+const srcX = (x: number) => ROBOT_X + (x * ROBOT_SIZE) / 360;
+const srcY = (y: number) => ROBOT_Y + (y * ROBOT_SIZE) / 360;
 
-// Where the lines meet the robot (all hidden behind its body).
-const CHAOS_END_X = 652;
-const ORDER_START_X = 560;
-const ORDER_Y = [280, 302, 324];
+// Where the lines meet Hezki, all hidden behind its body. In the source the torso and arms are solid from about
+// x 92 to 220 between y 238 and 276; the points sit at x 160 and 200, 20 px either side of the centre, so after the
+// /en mirror they swap places and are still inside the body.
+const CHAOS_END_X = srcX(200);
+const CHAOS_Y0 = srcY(240);
+const CHAOS_DY = srcY(272) - CHAOS_Y0;
+const ORDER_START_X = srcX(160);
+const ORDER_Y = [srcY(238), srcY(257), srcY(276)];
 
 const VIEW_WIDE = { x: 0, y: 0, w: W, h: H };
-const VIEW_NARROW = { x: 320, y: 10, w: 560, h: 400 };
+const VIEW_NARROW = { x: 290, y: 20, w: 620, h: 380 };
 
 const SEGS = 4;
 const NUMS = 2 + SEGS * 6;
@@ -75,13 +83,13 @@ function buildStrands(): Strand[] {
   for (let i = 0; i < n; i++) {
     const sx = 1190 + r() * 40;
     const sy = 70 + r() * 280;
-    const ey = 292 + (i * 26) / (n - 1);
+    const ey = CHAOS_Y0 + (i * CHAOS_DY) / (n - 1);
     // Knots sit between the far edge and the robot, the last one close enough to read on a phone too.
     const anchors = [
       [sx, sy],
       [1010 + r() * 60, 90 + r() * 240],
       [870 + r() * 40, 130 + r() * 200],
-      [760 + r() * 20, 200 + r() * 140],
+      [800 + r() * 20, 200 + r() * 140],
       [CHAOS_END_X, ey],
     ];
     const a: Pts = [sx, sy];
@@ -109,7 +117,7 @@ function buildStrands(): Strand[] {
       return j % 2 === 1 ? clampY(nv) : nv;
     });
     // Order: one straight line from the edge into the robot, the strands almost parallel.
-    const oy0 = 252 + (i * 96) / (n - 1);
+    const oy0 = 238 + (i * 96) / (n - 1);
     const o: Pts = [];
     for (let k = 0; k < NUMS / 2; k++) {
       const t = k / (NUMS / 2 - 1);
@@ -313,7 +321,7 @@ export function HeroOrder() {
             </g>
           </g>
         </g>
-        <image href={robot} x={ROBOT_X} y={ROBOT_Y} width={ROBOT_W} height={ROBOT_H} />
+        <image href={hezki} x={ROBOT_X} y={ROBOT_Y} width={ROBOT_SIZE} height={ROBOT_SIZE} />
       </svg>
     </div>
   );
