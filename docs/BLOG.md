@@ -32,8 +32,26 @@ address. The addresses contain a random id and are never published, but do not p
 Without `BLOG_ADMIN_USER` and `BLOG_ADMIN_PASSWORD`, login always fails with a Hebrew message saying login is not set
 up. Never write the real values in any file in the repo. `.env.example` lists the names only.
 
-For local development, put the values in `.env.local` (git-ignored) and run `npm run dev`. Without
-`BLOB_READ_WRITE_TOKEN`, the public blog shows only repo posts and the admin says storage is not connected.
+## Local use
+
+- **The API runs inside `npm run dev`.** The `devApi()` plugin in `vite.config.ts` sends `/api/blog`,
+  `/api/blog/<slug>`, `/api/admin/*` and `/sitemap.xml` to the same handlers Vercel runs. It also loads the server
+  vars from `.env` and `.env.local` (both git-ignored). `predev` bundles `content/blog/*.md` first.
+- **Repo posts need nothing else.** Put `content/blog/<slug>.md` in the folder and run `npm run dev`. A published
+  file shows at `/blog`. After editing a file, restart `npm run dev` so it is bundled again.
+- **`/admin` locally needs a `.env` file** in the project root with `BLOG_ADMIN_USER`, `BLOG_ADMIN_PASSWORD`,
+  optionally `BLOG_SESSION_SECRET`, and `BLOB_READ_WRITE_TOKEN`. Without the token the public blog shows only repo
+  posts, and the admin says storage is not connected.
+- **Careful: there is one Blob store.** With the token, local `/admin` edits the SAME live store as the site.
+  Publishing, editing or deleting locally changes www.tech-shure.dev within a minute. There is no test store.
+- **The admin vars are marked Sensitive in Vercel**, so `vercel env pull` cannot fetch them. The owner types them
+  into `.env` by hand. Never commit `.env` and never paste the values anywhere else.
+
+### Two ways to add a post
+
+- **Repo file** (`content/blog/<slug>.md`, see option B below): reviewable in git, versioned, goes live with a
+  deploy. **Claude always uses this way.**
+- **Admin** (`/admin`): no deploy, live within a minute, images uploaded from the browser. **Beni uses this way.**
 
 ## Admin usage
 
@@ -42,7 +60,9 @@ For local development, put the values in `.env.local` (git-ignored) and run `npm
 2. **פוסט חדש** opens the editor: title, address (made from the title, editable), excerpt, content, cover image with
    alt text, Google fields with a preview box, and status.
 3. Save as **טיוטה** to keep it hidden, or **מפורסם** to show it on the site. The list also has a quick
-   publish / back to draft button, and delete.
+   publish / back to draft button, and delete. Deleting a post also deletes its uploaded cover image, and replacing
+   a cover deletes the old file, unless another post still uses it. Only our own uploads (files under
+   `blog/images/` in the Blob store) are ever deleted, and a failed image delete never fails the save.
 4. The "לבדוק לפני פרסום" box lists rule reminders (dashes, banned words, brand spelling, length, internal link).
    It never blocks saving.
 5. Changes appear on the site within about a minute (the public API is cached for 60 seconds).

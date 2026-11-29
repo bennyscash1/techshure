@@ -79,6 +79,35 @@ export async function deleteBlobPost(id: string): Promise<void> {
   if (isPostId(id)) await del(postPath(id));
 }
 
+/**
+ * True only for an image we uploaded ourselves: a Vercel Blob storage host and a path under blog/images/.
+ * Anything else (a repo image, an outside link) is never deleted.
+ */
+export function isOwnImageUrl(url: string | undefined): url is string {
+  if (!url) return false;
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && u.hostname.endsWith('.blob.vercel-storage.com') && u.pathname.startsWith(`/${IMAGES_PREFIX}`);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Deletes a cover image that is no longer used: only our own uploads, and only when none of `stillUsing`
+ * (the remaining Blob posts) nor any repo post has it as a cover or inside the content. Never throws: a failed delete only leaves an
+ * unused file behind, so it must not fail the request.
+ */
+export async function deleteUnusedImage(url: string | undefined, stillUsing: BlogPost[]): Promise<void> {
+  if (!isOwnImageUrl(url)) return;
+  if ([...stillUsing, ...repoPosts()].some((p) => p.coverImage?.url === url || p.content.includes(url))) return;
+  try {
+    await del(url);
+  } catch (err) {
+    console.error('[blog] Unused image was not deleted', err instanceof Error ? err.message : 'unknown');
+  }
+}
+
 export async function uploadImage(bytes: Uint8Array, contentType: string, ext: string): Promise<string> {
   const { url } = await put(`${IMAGES_PREFIX}image.${ext}`, Buffer.from(bytes), {
     access: 'public',

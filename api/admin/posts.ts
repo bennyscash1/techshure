@@ -3,10 +3,22 @@
 //   POST     { ...post } create
 //   PUT ?id= { ...post } update (replaces the editable fields)
 //   DELETE ?id=          delete
+// A cover image we uploaded is deleted with its post, and an old cover is deleted after it is replaced
+// (only when no other post still uses it; a failed image delete never fails the request).
 import { validatePostInput, type BlogPost, type PostInput } from '../../src/blog/post.js';
 import { adminJson, readJson, sameOrigin } from '../_blog-http.js';
 import { isAdmin } from '../_admin-auth.js';
-import { deleteBlobPost, getBlobPost, hasBlob, isPostId, listBlobPosts, newPostId, repoPosts, saveBlobPost } from '../_blog-store.js';
+import {
+  deleteBlobPost,
+  deleteUnusedImage,
+  getBlobPost,
+  hasBlob,
+  isPostId,
+  listBlobPosts,
+  newPostId,
+  repoPosts,
+  saveBlobPost,
+} from '../_blog-store.js';
 
 const MAX_BODY = 200_000;
 const INVALID = 'יש לתקן את השדות המסומנים.';
@@ -39,6 +51,10 @@ async function save(input: PostInput, existing: BlogPost | null): Promise<Respon
     source: 'blob',
   };
   await saveBlobPost(post);
+  const oldCover = existing?.coverImage?.url;
+  if (oldCover && oldCover !== post.coverImage?.url) {
+    await deleteUnusedImage(oldCover, [post, ...all.filter((p) => p.id !== post.id)]);
+  }
   return adminJson({ post }, existing ? 200 : 201);
 }
 
@@ -93,7 +109,15 @@ export async function DELETE(request: Request): Promise<Response> {
   const id = idParam(request);
   if (!isPostId(id)) return adminJson({ error: 'הפוסט לא נמצא.' }, 404);
   try {
+    // Read the posts first, for the cover to clean up. If that fails, the post is still deleted.
+    let all: BlogPost[] | null = null;
+    try {
+      all = await listBlobPosts();
+    } catch {
+      console.error('[admin] Could not read posts before delete; the cover image is kept');
+    }
     await deleteBlobPost(id);
+    if (all) await deleteUnusedImage(all.find((p) => p.id === id)?.coverImage?.url, all.filter((p) => p.id !== id));
     return adminJson({ ok: true });
   } catch (err) {
     return failed(err);

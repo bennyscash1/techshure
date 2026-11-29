@@ -63,7 +63,7 @@ export const en: Dict = {
   },
 
   home: {
-    heroTitle: "Too many solutions. We'll put things in order for you.",
+    heroTitle: ['Too many solutions.', "We'll put things in order for you."] as [string, string],
     heroLead: 'We get to know your business, choose only what will really work, and build it for you.',
     talk: "Let's talk",
     heroArt: 'Hezki, the Tech-shure robot, straightening lines',
