@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { CONTACT, NAV } from '../data/site';
+import { BLOG_UI } from '../blog/ui';
 import { useLang } from '../i18n';
 import { Brand } from './Blocks';
 
 export function Footer() {
-  const { t, lp } = useLang();
+  const { lang, t, lp } = useLang();
   const info = t.contactInfo;
   return (
     <footer className="site-footer">
@@ -20,6 +21,7 @@ export function Footer() {
                 {t.nav[item.key]}
               </Link>
             ))}
+            {lang === 'he' && <Link to="/blog">{BLOG_UI.nav}</Link>}
             <Link to={lp('/modules#terms')}>{t.nav.terms}</Link>
             <Link to={{ hash: '#contact' }}>{t.nav.contact}</Link>
           </nav>

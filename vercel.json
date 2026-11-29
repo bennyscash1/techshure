@@ -16,6 +16,21 @@
       "destination": "/en/solutions/$1/index.html"
     },
     { "source": "/en/((?!.*\\..*).*)", "destination": "/en/index.html" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/blog", "destination": "/api/blog-page" },
+    { "source": "/blog/:slug", "destination": "/api/blog-page?slug=:slug" },
+    { "source": "/admin", "destination": "/index.html" },
     { "source": "/((?!api/|assets/|.*\\..*).*)", "destination": "/index.html" }
+  ],
+  "headers": [
+    { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/admin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    {
+      "source": "/api/admin/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    }
   ]
 }

@@ -61,7 +61,8 @@ export const he = {
   },
 
   home: {
-    heroTitle: 'יותר מדי פתרונות. אנחנו נעשה לך סדר.',
+    /** Two sentences, each on its own line in the h1. */
+    heroTitle: ['יותר מדי פתרונות.', 'אנחנו נעשה לך סדר.'] as [string, string],
     heroLead: 'מבינים את העסק שלך, בוחרים רק את מה שבאמת יעבוד, ובונים את זה בשבילך.',
     talk: 'בוא נדבר',
     heroArt: 'חזקי, הרובוט של Tech-shure, מסדר קווים',

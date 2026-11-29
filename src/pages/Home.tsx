@@ -16,7 +16,12 @@ export default function Home() {
       {/* 1. Hero: the Tech-shure robot turns tangled lines into 3 clean ones (HeroOrder), no text or icons on it. */}
       <section className="home-hero no-reveal">
         <div className="container home-hero-copy">
-          <h1>{h.heroTitle}</h1>
+          {/* One h1, two sentences: each span is its own line (display: block). The space between them keeps the
+              text natural for screen readers and search engines: "...פתרונות. אנחנו...". */}
+          <h1>
+            <span className="home-hero-line">{h.heroTitle[0]}</span>{' '}
+            <span className="home-hero-line">{h.heroTitle[1]}</span>
+          </h1>
           <p className="home-hero-lead">{h.heroLead}</p>
           <Link to={{ hash: '#contact' }} className="btn btn-primary btn-lg">{h.talk}</Link>
         </div>

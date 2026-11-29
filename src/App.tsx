@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -12,6 +12,11 @@ import Home from './pages/Home';
 import Solutions from './pages/Solutions';
 import Modules from './pages/Modules';
 import SolutionPage from './pages/SolutionPage';
+import BlogList from './pages/BlogList';
+import BlogPost from './pages/BlogPost';
+
+// The blog admin is its own chunk: nothing of it loads on the public pages.
+const Admin = lazy(() => import('./pages/admin/Admin'));
 
 /** Scrolls to the hash target on navigation, or to the top on a page change. */
 function useScrollManager() {
@@ -67,12 +72,24 @@ export default function App() {
   useScrollManager();
   useScrollReveal(pathname);
 
+  // /admin: the blog admin on its own, without the site header, footer, chat or WhatsApp button.
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return (
+      <Suspense fallback={null}>
+        <Admin />
+      </Suspense>
+    );
+  }
+
   return (
     <div className="site">
       <a href="#main" className="skip-link">{t.a11y.skip}</a>
       <Header />
       <main id="main">
         <Routes>
+          {/* The blog is Hebrew only for now (no /en/blog). */}
+          <Route path="/blog" element={<BlogList />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           {pageRoutes('')}
           {pageRoutes(EN_PREFIX)}
         </Routes>
