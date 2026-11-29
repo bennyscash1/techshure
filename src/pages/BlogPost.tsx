@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { BlogCard, PostMeta } from '../components/BlogCard';
+import { BlogCard, PostMeta, TitleLines } from '../components/BlogCard';
 import { Contact } from '../components/Contact';
 import { Icon } from '../components/Icon';
 import { PostContent } from '../components/PostContent';
@@ -77,7 +77,7 @@ export default function BlogPost() {
         <div className="container container--narrow">
           <Breadcrumbs title={p.title} />
           <header className="post-head">
-            <h1>{p.title}</h1>
+            <h1><TitleLines title={p.title} /></h1>
             <PostMeta publishedAt={p.publishedAt} readingMinutes={p.readingMinutes} />
           </header>
           {p.coverImage && (

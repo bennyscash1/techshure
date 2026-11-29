@@ -14,6 +14,16 @@ export function PostMeta({ publishedAt, readingMinutes }: { publishedAt: string;
   );
 }
 
+/**
+ * A post title for display. A title made of more than one sentence gets a line break after each period, on every
+ * screen width. One sentence titles render unchanged. The document title and SEO fields keep the plain text.
+ */
+export function TitleLines({ title }: { title: string }) {
+  const parts = title.split(/(?<=\.)\s+/).filter(Boolean);
+  if (parts.length < 2) return <>{title}</>;
+  return <>{parts.flatMap((part, i) => (i > 0 ? [<br key={`br${i}`} />, part] : [part]))}</>;
+}
+
 /** A post card; the whole card is the link. Posts without a cover get a quiet abstract pattern. */
 export function BlogCard({ post, level = 2, eager = false }: { post: PostSummary; level?: 2 | 3; eager?: boolean }) {
   const Heading = level === 2 ? 'h2' : 'h3';
@@ -29,7 +39,7 @@ export function BlogCard({ post, level = 2, eager = false }: { post: PostSummary
         </div>
         <div className="blog-card-body">
           <PostMeta publishedAt={post.publishedAt} readingMinutes={post.readingMinutes} />
-          <Heading>{post.title}</Heading>
+          <Heading><TitleLines title={post.title} /></Heading>
           <p className="blog-card-excerpt">{post.excerpt}</p>
         </div>
       </Link>
