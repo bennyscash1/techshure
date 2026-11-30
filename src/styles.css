@@ -1093,8 +1093,6 @@ html[dir='ltr'] main .product-row--flip .product-row-media[data-reveal]:not(.is-
 [dir='rtl'] .prose blockquote { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
 .prose figure img { width: 100%; border-radius: var(--radius-sm); }
 .prose figcaption { margin-top: 8px; text-align: center; font-size: 0.9rem; color: var(--muted); }
-/* Promo 11 terms page: draft notice above the terms. */
-.terms-draft { margin: 0 0 32px; padding: 14px 20px; border-inline-start: 4px solid var(--gold); background: var(--card); border-radius: var(--radius-sm); color: var(--navy); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.2em 0; }
 
 .post-cta {
