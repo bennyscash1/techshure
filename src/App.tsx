@@ -14,6 +14,7 @@ import Modules from './pages/Modules';
 import SolutionPage from './pages/SolutionPage';
 import BlogList from './pages/BlogList';
 import BlogPost from './pages/BlogPost';
+import Promo11Terms from './pages/Promo11Terms';
 
 // The blog admin is its own chunk: nothing of it loads on the public pages.
 const Admin = lazy(() => import('./pages/admin/Admin'));
@@ -90,6 +91,8 @@ export default function App() {
           {/* The blog is Hebrew only for now (no /en/blog). */}
           <Route path="/blog" element={<BlogList />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          {/* Promo 11 terms: Hebrew only, noindex while the draft placeholders are open. */}
+          <Route path="/promo-11" element={<Promo11Terms />} />
           {pageRoutes('')}
           {pageRoutes(EN_PREFIX)}
         </Routes>
