@@ -10,7 +10,7 @@ export const en: Dict = {
   meta: {
     homeTitle: 'Tech-shure | Technology. For sure.',
     homeDescription:
-      "Too many solutions? We'll put things in order for you. We get to know your business, choose only what will really work, and build it for you: phone answering, WhatsApp, a CRM / ERP system and custom systems.",
+      "Why fit your business to a system? With us, the system is built around your business. Custom development, fast, at a fair price: phone answering, WhatsApp, a CRM / ERP system and custom systems.",
     solutionsTitle: 'Technology for your business | Tech-shure',
     solutionsDescription:
       'Technology for your business: smart phone answering, a WhatsApp bot, a CRM / ERP system to run your business, a landing page, a custom system and AI implementation for your business. Limited-time launch price.',
@@ -63,25 +63,27 @@ export const en: Dict = {
   },
 
   home: {
-    heroTitle: ['Too many solutions.', "We'll put things in order for you."] as [string, string],
-    heroLead: 'We get to know your business, choose only what will really work, and build it for you.',
+    heroTitle: ['Why fit your business to a system?', 'Everyone sells you an off-the-shelf product?'] as [string, string],
+    heroBar: 'With us, the system is built around your business',
+    heroLead: 'Custom development, fast, at a fair price.',
     talk: "Let's talk",
-    heroArt: 'Hezki, the Tech-shure robot, straightening lines',
+    heroArt: 'The Tech-shure robot straightening lines',
     stepsTitle: 'How we work',
     steps: [
       { title: 'We get to know your business', text: 'We sit with you and hear how the business runs today. What gets stuck, what takes time, and what matters most to you.' },
-      { title: 'We choose or we build', text: "Is there a tool out there that fits? We'll tell you. If not, we'll write a new one, around the way you work." },
+      { title: 'We build exactly what you need', text: 'We write the system around the way you work. Exactly what your business needs, at a fair price.' },
       { title: 'We put it to work and measure', text: 'We launch it, teach your team, and check the numbers with you to see what improved.' },
     ],
     servicesTitle: 'What we build',
     services: {
-      'phone-answering': 'A customer who calls gets an answer, 24/7.',
-      'whatsapp-bot': 'A customer who writes on WhatsApp gets a reply right away, 24/7.',
-      'crm-erp': 'Customers, orders and billing, organized in one place.',
-      'landing-page': 'One page that presents your business and brings in inquiries.',
-      'custom-system': 'Software built from scratch, just for your business.',
-      'ai-consulting': 'One meeting to find out what AI can do for you.',
-    } satisfies Record<SolutionSlug, string>,
+      'phone-answering': { q: "The phone won't stop ringing?", a: "With us, smart answering that follows your business's script, kosher phones too, 24/7." },
+      'whatsapp-bot': { q: "A customer messages you and you're in the middle of work?", a: 'With us, an agent that knows your business replies right away, 24/7.' },
+      'crm-erp': { q: 'Customers show interest, then disappear?', a: 'With us, not a giant CRM with 100 buttons, just what your business needs.' },
+      'landing-page': { q: 'You run a good business and nobody finds it?', a: 'With us, one clear page that presents your business and brings in inquiries.' },
+      'custom-system': { q: "The tool your business needs doesn't exist?", a: 'With us, we write it from scratch, just for you.' },
+      'ai-consulting': { q: "Everyone talks about AI and you don't know where to start?", a: 'With us, one meeting to understand what AI can do for your business.' },
+    } satisfies Record<SolutionSlug, { q: string; a: string }>,
+    servicesLead: 'With us',
     servicesMore: 'All services and prices',
   },
 

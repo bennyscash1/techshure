@@ -5,6 +5,17 @@ import { getSolutions, solutionPath } from '../data/solutions';
 import { useLang } from '../i18n';
 import { useSeo } from '../i18n/seo';
 
+/** The answer line with its opening word ("אצלנו" / "With us") in bold. */
+function answer(text: string, lead: string) {
+  if (!text.startsWith(lead)) return text;
+  return (
+    <>
+      <b>{lead}</b>
+      {text.slice(lead.length)}
+    </>
+  );
+}
+
 // Change request 34: a calm, orderly home page. Hero, how we work, what we build, contact. Each idea once.
 // The home sections skip the scroll reveal (no-reveal): few animations, nothing in the way of the text.
 export default function Home() {
@@ -13,15 +24,22 @@ export default function Home() {
   useSeo(t.meta.homeTitle, t.meta.homeDescription);
   return (
     <>
-      {/* 1. Hero: the Tech-shure robot turns tangled lines into 3 clean ones (HeroOrder), no text or icons on it. */}
+      {/* 1. Hero (campaign line): two questions, the answer on a full width cyan bar, one short line, the button,
+          then the Tech-shure robot turning tangled lines into 3 clean ones (HeroOrder). All centred. */}
       <section className="home-hero no-reveal">
         <div className="container home-hero-copy">
-          {/* One h1, two sentences: each span is its own line (display: block). The space between them keeps the
-              text natural for screen readers and search engines: "...פתרונות. אנחנו...". */}
+          {/* One h1, two questions: each span is its own line (display: block). The space between them keeps the
+              text natural for screen readers and search engines. */}
           <h1>
             <span className="home-hero-line">{h.heroTitle[0]}</span>{' '}
-            <span className="home-hero-line">{h.heroTitle[1]}</span>
+            <span className="home-hero-line home-hero-line--strong">{h.heroTitle[1]}</span>
           </h1>
+        </div>
+        {/* Outside the container, so the bar runs edge to edge (the section is already full width, no 100vw). */}
+        <div className="home-hero-bar">
+          <p className="container">{h.heroBar}</p>
+        </div>
+        <div className="container home-hero-copy">
           <p className="home-hero-lead">{h.heroLead}</p>
           <Link to={{ hash: '#contact' }} className="btn btn-primary btn-lg">{h.talk}</Link>
         </div>
@@ -48,7 +66,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. What we build: a short list, each line links to its page. */}
+      {/* 3. What we build: each row links to its page. The service name, the pain question, then our answer. */}
       <section className="section section--sand home-services no-reveal">
         <div className="container container--narrow">
           <h2>{h.servicesTitle}</h2>
@@ -56,8 +74,11 @@ export default function Home() {
             {getSolutions(lang).map((s) => (
               <li key={s.slug}>
                 <Link to={lp(solutionPath(s.slug))}>
-                  <strong>{s.shortTitle}</strong>
-                  <span>{h.services[s.slug]}</span>
+                  <span className="services-label">{s.shortTitle}</span>
+                  <span className="services-text">
+                    <strong className="services-q">{h.services[s.slug].q}</strong>
+                    <span className="services-a">{answer(h.services[s.slug].a, h.servicesLead)}</span>
+                  </span>
                 </Link>
               </li>
             ))}

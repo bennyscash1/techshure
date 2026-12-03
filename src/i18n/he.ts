@@ -7,7 +7,7 @@ export const he = {
   meta: {
     homeTitle: 'Tech-shure | טכנולוגיה. על בטוח.',
     homeDescription:
-      'יותר מדי פתרונות? אנחנו נעשה לך סדר. מבינים את העסק שלך, בוחרים רק את מה שבאמת יעבוד, ובונים את זה בשבילך: מענה טלפוני, וואטסאפ, מערכת CRM / ERP ומערכות בהתאמה אישית.',
+      'למה להתאים את העסק למערכת? אצלנו המערכת נבנית בשביל העסק שלך. פיתוח מותאם, מהיר ובמחיר הוגן: מענה טלפוני, וואטסאפ, מערכת CRM / ERP ומערכות בהתאמה אישית.',
     solutionsTitle: 'טכנולוגיות לעסק שלך | Tech-shure',
     solutionsDescription:
       'כל הטכנולוגיות לעסק שלך: מענה טלפוני חכם, בוט וואטסאפ, מערכת CRM / ERP לניהול העסק, דף נחיתה, מערכת מותאמת אישית והטמעת AI בעסק. מחיר השקה לזמן מוגבל.',
@@ -61,27 +61,31 @@ export const he = {
   },
 
   home: {
-    /** Two sentences, each on its own line in the h1. */
-    heroTitle: ['יותר מדי פתרונות.', 'אנחנו נעשה לך סדר.'] as [string, string],
-    heroLead: 'מבינים את העסק שלך, בוחרים רק את מה שבאמת יעבוד, ובונים את זה בשבילך.',
+    /** Two questions, each on its own line in the h1 (campaign line: custom built, not off the shelf). */
+    heroTitle: ['למה להתאים את העסק למערכת?', 'כולם מוכרים לך מוצר מדף?'] as [string, string],
+    /** The answer, on the full width cyan bar under the h1. No period. */
+    heroBar: 'אצלנו המערכת נבנית בשביל העסק שלך',
+    heroLead: 'פיתוח מותאם, מהיר ובמחיר הוגן.',
     talk: 'בוא נדבר',
-    heroArt: 'חזקי, הרובוט של Tech-shure, מסדר קווים',
+    heroArt: 'הרובוט של Tech-shure מסדר קווים',
     stepsTitle: 'ככה אנחנו עובדים',
     steps: [
       { title: 'מכירים את העסק', text: 'יושבים איתך ושומעים איך העסק עובד היום. מה תוקע, מה לוקח זמן, ומה הכי חשוב לך.' },
-      { title: 'בוחרים או בונים', text: 'יש בשוק כלי שמתאים לך? נגיד לך. אין? נכתוב אחד חדש, לפי הדרך שבה אתה עובד.' },
+      { title: 'בונים בדיוק מה שצריך', text: 'כותבים את המערכת לפי הדרך שבה אתה עובד. בדיוק מה שהעסק צריך, ובמחיר הוגן.' },
       { title: 'מטמיעים ומודדים', text: 'מעלים את זה לעבודה, מלמדים את הצוות, ובודקים איתך במספרים מה השתפר.' },
     ],
     servicesTitle: 'מה אנחנו בונים',
-    /** One short line per solution, written for the home page only. The names come from the solution data. */
+    /** Per solution, home page only: the pain question, then the answer (starts with servicesLead, shown bold). */
     services: {
-      'phone-answering': 'לקוח שמתקשר מקבל מענה, 24/7.',
-      'whatsapp-bot': 'לקוח שכותב בוואטסאפ מקבל תשובה מיד, 24/7.',
-      'crm-erp': 'הלקוחות, ההזמנות והגבייה, מסודרים במקום אחד.',
-      'landing-page': 'עמוד אחד שמציג את העסק ומביא פניות.',
-      'custom-system': 'תוכנה שנבנית מאפס, רק בשביל העסק שלך.',
-      'ai-consulting': 'פגישה אחת שבה מבינים מה AI יכול לעשות אצלך.',
-    } satisfies Record<SolutionSlug, string>,
+      'phone-answering': { q: 'הטלפון לא מפסיק לצלצל?', a: 'אצלנו מענה חכם לפי התסריט של העסק שלך, גם לטלפונים כשרים, 24/7.' },
+      'whatsapp-bot': { q: 'לקוח שולח הודעה ואתה באמצע עבודה?', a: 'אצלנו סוכן שמכיר את העסק שלך ועונה מיד, 24/7.' },
+      'crm-erp': { q: 'לקוחות מתעניינים, ואז נעלמים?', a: 'אצלנו לא CRM ענק עם 100 כפתורים, רק מה שהעסק שלך צריך.' },
+      'landing-page': { q: 'יש לך עסק טוב ואף אחד לא מוצא אותו?', a: 'אצלנו עמוד אחד ברור שמציג את העסק ומביא פניות.' },
+      'custom-system': { q: 'הכלי שהעסק שלך צריך לא קיים בשוק?', a: 'אצלנו כותבים אותו מאפס, בשבילך בלבד.' },
+      'ai-consulting': { q: 'כולם מדברים על AI ואתה לא יודע מאיפה להתחיל?', a: 'אצלנו פגישה אחת שבה מבינים מה AI יכול לעשות בעסק שלך.' },
+    } satisfies Record<SolutionSlug, { q: string; a: string }>,
+    /** The opening word of every answer, shown bold. */
+    servicesLead: 'אצלנו',
     servicesMore: 'לכל השירותים והמחירים',
   },
 
