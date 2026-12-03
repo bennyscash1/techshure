@@ -24,7 +24,7 @@ export default function Home() {
   useSeo(t.meta.homeTitle, t.meta.homeDescription);
   return (
     <>
-      {/* 1. Hero (campaign line): two questions, the answer on a full width cyan bar, one short line, the button,
+      {/* 1. Hero (campaign line): two questions, the answer on a cyan pill, one short line, the button,
           then the Tech-shure robot turning tangled lines into 3 clean ones (HeroOrder). All centred. */}
       <section className="home-hero no-reveal">
         <div className="container home-hero-copy">
@@ -35,9 +35,9 @@ export default function Home() {
             <span className="home-hero-line home-hero-line--strong">{h.heroTitle[1]}</span>
           </h1>
         </div>
-        {/* Outside the container, so the bar runs edge to edge (the section is already full width, no 100vw). */}
+        {/* The answer as a cyan pill that wraps only the text (campaign image), centred in the hero. */}
         <div className="home-hero-bar">
-          <p className="container">{h.heroBar}</p>
+          <p>{h.heroBar}</p>
         </div>
         <div className="container home-hero-copy">
           <p className="home-hero-lead">{h.heroLead}</p>

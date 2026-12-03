@@ -1018,10 +1018,14 @@ html[dir='ltr'] main .product-row--flip .product-row-media[data-reveal]:not(.is-
    Line 1 medium weight, line 2 extra bold, both navy (campaign image). */
 .home-hero-line { display: block; text-wrap: balance; font-weight: 500; }
 .home-hero-line--strong { font-weight: 800; }
-/* The answer: white bold on a cyan bar, edge to edge. A block inside the full width section, so no 100vw and no
-   horizontal scroll; the text inside keeps the container width and padding. */
-.home-hero-bar { background: var(--cyan-deep); color: #fff; padding: 16px 0; }
-.home-hero-bar p { margin-inline: auto; margin-block: 0; text-align: center; text-wrap: balance; font-weight: 800; font-size: clamp(1.25rem, 3.6vw, 1.9rem); line-height: 1.35; }
+/* The answer: white bold text on a cyan pill that is only as wide as the text (campaign image). Centred in the hero,
+   and on mobile it keeps 16px from each screen edge and wraps inside, balanced. */
+.home-hero-bar { text-align: center; }
+.home-hero-bar p {
+  display: inline-block; max-width: calc(100% - 32px); margin: 0; padding: 10px 20px; border-radius: 14px;
+  background: var(--cyan-deep); color: #fff; text-align: center; text-wrap: balance;
+  font-weight: 800; font-size: clamp(1.25rem, 3.6vw, 1.9rem); line-height: 1.35;
+}
 .home-hero-lead { font-size: 1.15rem; color: var(--muted); max-width: 620px; margin: 1.25rem auto 1.5rem; text-wrap: balance; }
 .home-hero-copy .btn { min-height: 48px; }
 .home-hero-media { margin-top: 40px; }
@@ -1032,7 +1036,7 @@ html[dir='ltr'] main .product-row--flip .product-row-media[data-reveal]:not(.is-
 .hero-order svg { display: block; width: 100%; height: auto; }
 @media (min-width: 900px) {
   .home-hero { padding: 88px 0 32px; }
-  .home-hero-bar { padding: 22px 0; }
+  .home-hero-bar p { padding: 12px 28px; }
   .home-hero-lead { font-size: 1.3rem; margin-top: 1.5rem; }
   .home-hero-media { margin-top: 56px; }
 }
