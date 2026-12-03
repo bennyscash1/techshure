@@ -89,7 +89,10 @@ export default function Home() {
           <p className="home-era-text">{h.era.p2}</p>
         </div>
         <div className="home-hero-bar home-era-bar">
-          <p>{h.era.bar}</p>
+          <p>
+            <span className="home-era-bar-line">{h.era.barLines[0]}</span>
+            <span className="home-era-bar-line home-era-bar-line--sub">{h.era.barLines[1]}</span>
+          </p>
         </div>
       </section>
 
