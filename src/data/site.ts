@@ -13,20 +13,29 @@ export const CONTACT = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('ז׳בוטינסקי 9 בני ברק מגדל הכשרת היישוב'),
 };
 
-type ContactText = { phone: string; address: string; hours: string };
+type ContactText = { phone: string; whatsapp: string; address: string; hours: string };
 
 /** Displayed phone (international on English pages), address and hours, per language. Same days and hours in both. */
 export const CONTACT_TEXT: Record<'he' | 'en', ContactText> = {
   he: {
     phone: '074-7054942',
+    whatsapp: '052-656-5024',
     address: 'מגדל הכשרת היישוב, ז׳בוטינסקי 9, בני ברק',
     hours: 'שעות פעילות: 9:00 עד 17:00',
   },
   en: {
     phone: '+972-74-705-4942',
+    whatsapp: CONTACT.whatsappIntl,
     address: 'Migdal Hachsharat HaYishuv, 9 Jabotinsky St., Bnei Brak',
     hours: 'Business hours: 9:00 to 17:00',
   },
+};
+
+// TODO(Beni): demo phone bot number, not provided yet
+/** Demo phone bot shown on /solutions/phone-answering. While empty, the page shows a placeholder instead of a link. */
+export const DEMO_PHONE = {
+  display: '',
+  tel: '',
 };
 
 export const BRAND = {

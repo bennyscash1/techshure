@@ -49,11 +49,13 @@ export function Contact({ title, sub, defaultService }: Props) {
             </li>
             <li>
               <Icon name="phone" size={22} />
+              <span className="contact-label">{c.office}</span>
               <a href={`tel:${CONTACT.phoneTel}`} dir="ltr">{info.phone}</a>
             </li>
             <li>
               <Icon name="chat" size={22} />
-              <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer">{c.whatsapp}</a>
+              <span className="contact-label">{c.whatsapp}</span>
+              <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" dir="ltr">{info.whatsapp}</a>
             </li>
             <li>
               <Icon name="pin" size={22} />

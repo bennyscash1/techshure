@@ -27,7 +27,8 @@ export function Footer() {
           </nav>
           <div className="footer-contact">
             <a href={`mailto:${CONTACT.email}`} dir="ltr">{CONTACT.email}</a>
-            <a href={`tel:${CONTACT.phoneTel}`} dir="ltr">{info.phone}</a>
+            <span className="footer-phone">{t.contact.office} <a href={`tel:${CONTACT.phoneTel}`} dir="ltr">{info.phone}</a></span>
+            <span className="footer-phone">{t.contact.whatsapp} <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" dir="ltr">{info.whatsapp}</a></span>
             <span>{info.hours}</span>
           </div>
         </div>

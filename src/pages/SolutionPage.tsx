@@ -7,7 +7,7 @@ import { openChat } from '../components/ChatWidget';
 import { Icon } from '../components/Icon';
 import { SplitWords, TiltCard, useSpotlight } from '../components/Motion';
 import { Tabs, type TabDef } from '../components/Tabs';
-import { CONTACT } from '../data/site';
+import { CONTACT, DEMO_PHONE } from '../data/site';
 import { getSolution, getSolutions, type Solution } from '../data/solutions';
 import { useLang } from '../i18n';
 import { useSeo } from '../i18n/seo';
@@ -257,8 +257,8 @@ function SolutionView({ s }: { s: Solution }) {
                   </p>
                 )}
                 <div className="hero-actions">
-                  <a href="#contact" className="btn btn-accent btn-lg">
-                    {c.talk} <Icon name="arrow" size={20} />
+                  <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-accent btn-lg">
+                    <Icon name="chat" size={20} /> {c.talk}
                   </a>
                   <button type="button" className="btn btn-ghost btn-lg" onClick={openChat}>
                     <Icon name="bot" size={20} /> {c.askHezki}
@@ -309,6 +309,8 @@ function SolutionView({ s }: { s: Solution }) {
         </div>
       </section>
 
+      {s.slug === 'phone-answering' && <DemoCall />}
+
       <section className="section section--tight">
         <div className="container">
           <div className="cta-band sol-cta">
@@ -317,13 +319,12 @@ function SolutionView({ s }: { s: Solution }) {
               <p>{c.ctaText}</p>
             </div>
             <div className="sol-cta-actions">
-              <a href="#contact" className="btn btn-accent">{c.ctaLeave} <Icon name="arrow" size={18} /></a>
+              <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-accent">
+                <Icon name="chat" size={18} /> {c.talk}
+              </a>
               <button type="button" className="btn btn-light" onClick={openChat}>
                 <Icon name="bot" size={18} /> {c.ctaChat}
               </button>
-              <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-light">
-                <Icon name="chat" size={18} /> {c.ctaWhatsapp}
-              </a>
             </div>
           </div>
         </div>
@@ -353,6 +354,30 @@ function SolutionView({ s }: { s: Solution }) {
         defaultService={s.service}
       />
     </>
+  );
+}
+
+/** Live demo of the phone bot. Shows a placeholder until DEMO_PHONE is filled in src/data/site.ts. */
+function DemoCall() {
+  const { t } = useLang();
+  const c = t.solutionPage;
+  return (
+    <section className="section section--tight">
+      <div className="container">
+        <div className="demo-call">
+          <h2>{c.demoTitle}</h2>
+          <p>{c.demoText}</p>
+          {DEMO_PHONE.tel ? (
+            <a href={`tel:${DEMO_PHONE.tel}`} className="demo-call-link" aria-label={`${c.demoCall} ${DEMO_PHONE.display}`}>
+              <span className="demo-call-label"><Icon name="phone" size={20} /> {c.demoCall}</span>
+              <span className="demo-call-number" dir="ltr">{DEMO_PHONE.display}</span>
+            </a>
+          ) : (
+            <p className="demo-call-pending">{c.demoPending}</p>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
 

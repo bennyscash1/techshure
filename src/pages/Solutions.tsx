@@ -91,11 +91,9 @@ export default function Solutions() {
                       {c.limits} <Icon name="arrow" size={16} />
                     </Link>
                   ) : (
-                    CONTACT.phone && (
-                      <a href={`tel:${CONTACT.phoneTel}`} className="text-link" dir="ltr">
-                        {t.contactInfo.phone}
-                      </a>
-                    )
+                    <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-link">
+                      <Icon name="chat" size={16} /> {t.solutionPage.talk}
+                    </a>
                   )}
                 </div>
               </div>
