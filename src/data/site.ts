@@ -31,11 +31,11 @@ export const CONTACT_TEXT: Record<'he' | 'en', ContactText> = {
   },
 };
 
-// TODO(Beni): demo phone bot number, not provided yet
-/** Demo phone bot shown on /solutions/phone-answering. While empty, the page shows a placeholder instead of a link. */
+// Demo phone bot number (confirmed by Beni).
+/** Demo phone bot shown on /solutions/phone-answering. If display or tel is empty, the demo block is not rendered. */
 export const DEMO_PHONE = {
-  display: '',
-  tel: '',
+  display: '074-7054942',
+  tel: '+972747054942',
 };
 
 export const BRAND = {

@@ -198,7 +198,6 @@ export const en: Dict = {
     demoTitle: 'Want a phone bot like this for your customers, tailored to you?',
     demoText: 'Call now and hear how it answers. This is a demo bot, yours will speak for your business.',
     demoCall: 'Call to try it',
-    demoPending: '[demo number coming soon]',
     relatedKicker: 'More from Tech-shure',
     relatedTitle: 'More solutions that may fit you',
     relatedLead: 'The real power is in connecting them. Every technology connects to the others, into one complete solution that covers your business from every direction.',

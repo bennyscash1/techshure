@@ -357,24 +357,21 @@ function SolutionView({ s }: { s: Solution }) {
   );
 }
 
-/** Live demo of the phone bot. Shows a placeholder until DEMO_PHONE is filled in src/data/site.ts. */
+/** Live demo of the phone bot. Renders nothing unless DEMO_PHONE in src/data/site.ts has a display and tel value. */
 function DemoCall() {
   const { t } = useLang();
   const c = t.solutionPage;
+  if (!DEMO_PHONE.display || !DEMO_PHONE.tel) return null;
   return (
     <section className="section section--tight">
       <div className="container">
         <div className="demo-call">
           <h2>{c.demoTitle}</h2>
           <p>{c.demoText}</p>
-          {DEMO_PHONE.tel ? (
-            <a href={`tel:${DEMO_PHONE.tel}`} className="demo-call-link" aria-label={`${c.demoCall} ${DEMO_PHONE.display}`}>
-              <span className="demo-call-label"><Icon name="phone" size={20} /> {c.demoCall}</span>
-              <span className="demo-call-number" dir="ltr">{DEMO_PHONE.display}</span>
-            </a>
-          ) : (
-            <p className="demo-call-pending">{c.demoPending}</p>
-          )}
+          <a href={`tel:${DEMO_PHONE.tel}`} className="demo-call-link" aria-label={`${c.demoCall} ${DEMO_PHONE.display}`}>
+            <span className="demo-call-label"><Icon name="phone" size={20} /> {c.demoCall}</span>
+            <span className="demo-call-number" dir="ltr">{DEMO_PHONE.display}</span>
+          </a>
         </div>
       </div>
     </section>
