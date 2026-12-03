@@ -1047,6 +1047,12 @@ html[dir='ltr'] main .product-row--flip .product-row-media[data-reveal]:not(.is-
 .home-era-text { margin: 0 0 1.1em; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
 .home-era-brand { unicode-bidi: isolate; font-weight: 600; color: var(--muted); }
 .home-era-bar { margin-top: 1.6rem; }
+/* Desktop: each heading sentence stays on one line. The title is a column flexbox so a line wider than the
+   680px text column overflows it evenly on both sides and stays centred. A line wider than the screen still wraps, balanced. */
+@media (min-width: 768px) {
+  .home-era-title { display: flex; flex-direction: column; align-items: center; }
+  .home-era-title .home-hero-line { width: max-content; max-width: calc(100vw - 40px); }
+}
 
 .home-steps h2, .home-services h2 { margin-bottom: 1.2em; }
 .steps { display: grid; gap: 32px; margin: 0; padding: 0; list-style: none; }
