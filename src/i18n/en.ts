@@ -74,6 +74,13 @@ export const en: Dict = {
       { title: 'We build exactly what you need', text: 'We write the system around the way you work. Exactly what your business needs, at a fair price.' },
       { title: 'We put it to work and measure', text: 'We launch it, teach your team, and check the numbers with you to see what improved.' },
     ],
+    era: {
+      title: ['It used to be only big companies that built their own system.', 'Today your business can too.'] as [string, string],
+      p1: 'Until recently, a small or mid-size business could not build its own system. So everyone used ready-made tools like monday, Salesforce, HubSpot and Wix, and spent months on setup, training and workarounds.',
+      p2: 'Today, with AI, it is different. Any business can have a system of its own, working exactly the way the business works, from day one. No customization, no onboarding.',
+      bar: 'With us, any development your business needs, not only management systems',
+      brands: ['monday', 'Salesforce', 'HubSpot', 'Wix'],
+    },
     servicesTitle: 'What we build',
     services: {
       'phone-answering': { q: "The phone won't stop ringing?", a: "With us, smart answering that follows your business's script, kosher phones too, 24/7." },

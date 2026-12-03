@@ -16,6 +16,18 @@ function answer(text: string, lead: string) {
   );
 }
 
+/** Shows the given brand names inside a sentence as plain LTR text (isolated, so the Hebrew order stays right). */
+function withBrands(text: string, brands: string[]) {
+  const parts = text.split(new RegExp(`(${brands.join('|')})`));
+  return parts.map((part, i) =>
+    brands.includes(part) ? (
+      <span key={i} className="home-era-brand" dir="ltr">{part}</span>
+    ) : (
+      part
+    ),
+  );
+}
+
 // Change request 34: a calm, orderly home page. Hero, how we work, what we build, contact. Each idea once.
 // The home sections skip the scroll reveal (no-reveal): few animations, nothing in the way of the text.
 export default function Home() {
@@ -63,6 +75,21 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* 2b. Then and now: free centred text (no cards, no icons), then the hero's cyan pill style. */}
+      <section className="section home-era no-reveal" id="home-era">
+        <div className="container home-era-inner">
+          <h2 className="home-era-title">
+            <span className="home-hero-line">{h.era.title[0]}</span>{' '}
+            <span className="home-hero-line home-hero-line--strong">{h.era.title[1]}</span>
+          </h2>
+          <p className="home-era-text">{withBrands(h.era.p1, h.era.brands)}</p>
+          <p className="home-era-text">{h.era.p2}</p>
+        </div>
+        <div className="home-hero-bar home-era-bar">
+          <p>{h.era.bar}</p>
         </div>
       </section>
 

@@ -74,6 +74,15 @@ export const he = {
       { title: 'בונים בדיוק מה שצריך', text: 'כותבים את המערכת לפי הדרך שבה אתה עובד. בדיוק מה שהעסק צריך, ובמחיר הוגן.' },
       { title: 'מטמיעים ומודדים', text: 'מעלים את זה לעבודה, מלמדים את הצוות, ובודקים איתך במספרים מה השתפר.' },
     ],
+    /** Between the steps and the services: free centred text, then a cyan pill (same style as heroBar).
+        The brand names in p1 (listed in brands) are shown inline as plain LTR text, no logos. */
+    era: {
+      title: ['פעם רק חברות גדולות פיתחו מערכת משלהן.', 'היום גם לעסק שלך אפשר.'] as [string, string],
+      p1: 'עד לא מזמן עסק קטן או בינוני לא יכול היה לפתח מערכת משלו. אז כולם עבדו עם מערכות מוכנות כמו monday, Salesforce, HubSpot ו-Wix, ובילו חודשים בהתאמות, הדרכות ועקיפות.',
+      p2: 'היום, עם AI, זה אחרת. אפשר לבנות לכל עסק מערכת שלו, שעובדת בדיוק כמו שהעסק עובד, כבר מהיום הראשון. בלי התאמות ובלי הטמעות.',
+      bar: 'אצלנו כל פיתוח שהעסק צריך, לא רק מערכות ניהול',
+      brands: ['monday', 'Salesforce', 'HubSpot', 'Wix'],
+    },
     servicesTitle: 'מה אנחנו בונים',
     /** Per solution, home page only: the pain question, then the answer (starts with servicesLead, shown bold). */
     services: {

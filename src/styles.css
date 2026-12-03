@@ -1041,6 +1041,13 @@ html[dir='ltr'] main .product-row--flip .product-row-media[data-reveal]:not(.is-
   .home-hero-media { margin-top: 56px; }
 }
 
+/* Then and now (home-era): free centred text on the page cream, a narrow column, then the hero pill (home-hero-bar). */
+.home-era-inner { max-width: 680px; text-align: center; }
+.home-era-title { margin: 0 auto 0.9em; font-size: clamp(1.6rem, 4.6vw, 2.4rem); }
+.home-era-text { margin: 0 0 1.1em; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
+.home-era-brand { unicode-bidi: isolate; font-weight: 600; color: var(--muted); }
+.home-era-bar { margin-top: 1.6rem; }
+
 .home-steps h2, .home-services h2 { margin-bottom: 1.2em; }
 .steps { display: grid; gap: 32px; margin: 0; padding: 0; list-style: none; }
 .steps li { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
