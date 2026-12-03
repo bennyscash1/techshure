@@ -78,7 +78,7 @@ export const en: Dict = {
       title: ['It used to be only big companies that built their own system.', 'Today your business can too.'] as [string, string],
       p1: 'Until recently, a small or mid-size business could not build its own system. So everyone used ready-made tools like monday, Salesforce, HubSpot and Wix, and spent months on setup, training and workarounds.',
       p2: 'Today, with AI, it is different. Any business can have a system of its own, working exactly the way the business works, from day one. No customization, no onboarding.',
-      barLines: ['With us, the development is made for your business.', 'Not another product adjusted to fit your business'] as [string, string],
+      barLines: ['With us, the development is made for your business.', 'Not another product adjusted to fit.'] as [string, string],
       brands: ['monday', 'Salesforce', 'HubSpot', 'Wix'],
     },
     servicesTitle: 'What we build',
