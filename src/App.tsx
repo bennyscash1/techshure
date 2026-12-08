@@ -91,9 +91,11 @@ export default function App() {
           {/* The blog is Hebrew only for now (no /en/blog). */}
           <Route path="/blog" element={<BlogList />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
-          {/* Promotions: Hebrew only (no /en/promotions), noindex. The old /promo-11 terms link lands there. */}
+          {/* Promotions: Hebrew and English, noindex. The old /promo-11 terms link lands there. Kept before the /en catch-all. */}
           <Route path="/promotions" element={<Promotions />} />
           <Route path="/promo-11" element={<Navigate to="/promotions" replace />} />
+          <Route path="/en/promotions" element={<Promotions />} />
+          <Route path="/en/promo-11" element={<Navigate to="/en/promotions" replace />} />
           {pageRoutes('')}
           {pageRoutes(EN_PREFIX)}
         </Routes>

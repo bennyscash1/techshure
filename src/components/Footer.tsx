@@ -38,7 +38,7 @@ export function Footer() {
             <a href="#">{t.footer.privacy}</a>
             <a href="#">{t.footer.accessibility}</a>
             <a href="#">{t.footer.terms}</a>
-            {lang === 'he' && <Link to="/promotions">מבצעים והטבות</Link>}
+            <Link to={lp('/promotions')}>{lang === 'he' ? 'מבצעים והטבות' : 'Promotions and benefits'}</Link>
           </span>
         </div>
       </div>

@@ -1150,7 +1150,7 @@ html[dir='ltr'] main .product-row--flip .product-row-media[data-reveal]:not(.is-
 .demo-call-number { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 800; letter-spacing: 0.02em; }
 .demo-call .demo-call-pending { margin: 0; padding: 0.9rem 1rem; border: 2px dashed var(--cyan); border-radius: 14px; color: var(--navy); font-weight: 700; }
 
-/* Promotions (/promotions): Hebrew only. Cream page, navy text, white offer cards. Offer 2 title reuses the hero pill. */
+/* Promotions (/promotions, /en/promotions): Hebrew and English. Cream page, navy text, white offer cards. Offer 2 title reuses the hero pill. */
 .promotions { color: var(--navy); }
 .promotions-title { margin: 0 0 1.5rem; font-size: clamp(1.9rem, 5vw, 2.6rem); text-align: center; }
 .promotions-list { display: grid; gap: 28px; }
