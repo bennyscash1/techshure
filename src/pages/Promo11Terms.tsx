@@ -1,13 +1,21 @@
-import { useSeo } from '../i18n/seo';
+import { CONTACT, CONTACT_TEXT } from '../data/site';
 
 /**
- * תקנון מבצע 11: Hebrew only, not indexed for now.
+ * תקנון מבצע 11: Hebrew only, shown as offer 1 on /promotions (noindex).
  * The legal wording is copied verbatim from the approved terms file. Do not edit it here without legal review.
  */
 
 const SITE = 'https://www.tech-shure.dev';
 const PHONE = '074-7054942';
 const EMAIL = 'info@tech-shure.dev';
+
+function WhatsApp() {
+  return (
+    <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" dir="ltr">
+      {CONTACT_TEXT.he.whatsapp}
+    </a>
+  );
+}
 
 function Url({ href }: { href: string }) {
   return (
@@ -33,13 +41,12 @@ function Email() {
   );
 }
 
+/** Offer 1 on /promotions: the full Promo 11 terms. The page (Promotions.tsx) owns the H1 and the SEO. */
 export default function Promo11Terms() {
-  useSeo('תקנון מבצע 11 | Tech-shure', 'תקנון מבצע 11 של Tech-shure.', false, { alternates: false });
-
   return (
-    <section className="section promo-terms" dir="rtl" lang="he">
-      <div className="container container--narrow">
-        <h1>תקנון מבצע 11</h1>
+    <article className="promo-offer promo-terms" aria-labelledby="promo-11-title">
+      <p className="promo-offer-label">מבצע 1</p>
+      <h2 id="promo-11-title" className="promo-offer-title">תקנון מבצע 11</h2>
 
         <div className="prose">
           <p>
@@ -55,20 +62,23 @@ export default function Promo11Terms() {
               טלפון: <Phone />
             </li>
             <li>
+              וואטסאפ: <WhatsApp />
+            </li>
+            <li>
               דואר אלקטרוני: <Email />
             </li>
           </ul>
           <p>
-            עמוד התקנון באתר: <Url href={`${SITE}/promo-11`} />
+            עמוד התקנון באתר: <Url href={`${SITE}/promotions`} />
           </p>
 
           <h2>2. תקופת המבצע</h2>
           <p>
             למבצע אין תאריך התחלה או תאריך סיום קבועים. הוא יישאר בתוקף עד שיתווספו למבצע שלושה עסקים זכאים, או עד ש-Tech-shure
-            יסיים את המבצע לפי שיקול דעתו הבלעדי, בכל עת וללא הודעה מוקדמת, לפי המוקדם מביניהם.
+            תחליט לסיים את המבצע, לפי שיקול דעת בלעדי, בכל עת וללא הודעה מוקדמת, לפי המוקדם מביניהם.
           </p>
           <p>
-            אם שלושת המקומות יתמלאו, או אם המבצע הסתיים לפי שיקול דעתה של Tech-shure, המבצע ייסגר והפרסום עליו יופסק.
+            אם שלושת המקומות יתמלאו, או אם Tech-shure החליטה לסיים את המבצע, המבצע ייסגר והפרסום עליו יופסק.
           </p>
 
           <h2>3. מי זכאי</h2>
@@ -183,7 +193,7 @@ export default function Promo11Terms() {
 
           <h2>9. שינוי או סיום של המבצע</h2>
           <p>
-            Tech-shure רשאי לשנות תקנון זה או לסיים את המבצע בכל עת, לפי שיקול דעתו הבלעדי, וללא הודעה מוקדמת. סיום המבצע או שינוי
+            Tech-shure רשאי לשנות תקנון זה או לסיים את המבצע בכל עת, לפי שיקול דעת בלעדי, וללא הודעה מוקדמת. סיום המבצע או שינוי
             בתקנון יעודכנו בעמוד התקנון באתר. שינוי או סיום לא יפגעו בזכויות של עסק שכבר חתם והתקבל למבצע, אלא אם השינוי נדרש לפי
             דין או לפי מדיניות של צד שלישי שהשירות נשען עליו.
           </p>
@@ -235,12 +245,11 @@ export default function Promo11Terms() {
 
           <h2>14. יצירת קשר</h2>
           <p>
-            שאלות על המבצע ועל התקנון אפשר לשלוח בטלפון <Phone />, או בדואר אלקטרוני <Email />.
+            שאלות על המבצע ועל התקנון אפשר לשלוח בטלפון <Phone />, בוואטסאפ <WhatsApp />, או בדואר אלקטרוני <Email />.
           </p>
 
           <p>תאריך עדכון אחרון: 30.11.2026</p>
         </div>
-      </div>
-    </section>
+    </article>
   );
 }
