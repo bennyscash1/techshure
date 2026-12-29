@@ -842,6 +842,60 @@ a.launch-badge, a.launch-badge:hover { text-decoration: none; color: var(--navy-
 .tab-next .text-link:hover { color: var(--navy); }
 .panel-lead { max-width: 760px; }
 
+/* Price label and very small line under a price (the key-press phone menu: hero badge and /solutions price box) */
+.price-tag { justify-self: start; font-size: 0.86rem; font-weight: 700; color: var(--navy); }
+.price-fine { margin: 0; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
+.sol-hero-foot .price-fine { margin-inline-start: 1rem; }
+
+/* Phone answering: two tabs (key-press menu, smart bot) in the hero copy. Calm segmented switch, one panel per tab. */
+.sol-hero .hero-copy > .phone-tabs { animation: rise 0.5s var(--ease) 0.15s both; }
+.phone-tabs { margin-top: 6px; }
+.phone-switch {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
+  background: var(--sand); border: 1px solid var(--line); border-radius: 18px;
+}
+.phone-switch-tab {
+  display: grid; align-content: start; gap: 3px; min-width: 0; text-align: start;
+  font: inherit; color: var(--navy); cursor: pointer; background: transparent; border: 0; border-radius: 14px; padding: 11px 12px 12px;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.phone-switch-tab:hover { background: rgba(255, 253, 248, 0.7); }
+.phone-switch-tab.is-active { background: var(--navy); color: #fff; box-shadow: 0 8px 20px -12px rgba(22, 41, 90, 0.7); }
+.phone-switch-label { font-size: 1rem; font-weight: 800; line-height: 1.25; }
+.phone-switch-tab.is-active .phone-switch-label::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #0a87a8;
+  box-shadow: 0 0 0 2px #fff; vertical-align: 0.12em; margin-inline-end: 0.45rem;
+}
+.phone-switch-sub { font-size: 0.84rem; font-weight: 500; line-height: 1.4; color: var(--muted); }
+.phone-switch-tab.is-active .phone-switch-sub { color: #dfe7f7; }
+@media (min-width: 420px) { .phone-switch-tab { padding: 12px 16px 13px; } .phone-switch-label { font-size: 1.08rem; } }
+
+/* Both panels share one grid cell: the block keeps the taller height, so a switch never moves the page. */
+.phone-panels { display: grid; margin-top: 20px; }
+.phone-panel { grid-area: 1 / 1; visibility: hidden; min-width: 0; }
+.phone-panel.is-active { visibility: visible; animation: phone-panel-in 0.26s var(--ease) both; }
+.phone-panel:focus-visible { outline-offset: 6px; }
+@keyframes phone-panel-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.phone-panel-text { margin: 0 0 18px; font-size: 1.08rem; line-height: 1.65; color: var(--navy); max-width: 34rem; }
+
+/* One price card, the same in both tabs. Amounts start the line: right in Hebrew, left in English. */
+.phone-price { max-width: 28rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 20px 16px; box-shadow: var(--shadow); }
+.phone-price-rows { margin: 0; }
+.phone-price-row { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); text-align: start; }
+.phone-price-row dt { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+.phone-price-row dd { margin: 0; color: var(--navy); line-height: 1.3; }
+.phone-price-amount { font-size: 1.7rem; font-weight: 800; }
+.phone-price-per { font-size: 0.98rem; font-weight: 500; color: var(--muted); }
+.phone-price-fine { margin: 12px 0 0; font-size: 0.86rem; font-weight: 700; color: var(--navy); }
+.phone-price-note { margin: 8px 0 0; font-size: 0.8rem; line-height: 1.5; color: var(--muted); }
+.phone-trial { margin: 18px 0 0; font-weight: 700; color: var(--navy); }
+.phone-cta { margin-top: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sol-hero .hero-copy > .phone-tabs, .phone-panel.is-active { animation: none; }
+  .phone-switch-tab { transition: none; }
+}
+
 /* Overview: intro and a before / after comparison. */
 .sol-overview { display: grid; gap: 28px; }
 @media (min-width: 900px) { .sol-overview { grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; } }
@@ -1155,23 +1209,3 @@ html[dir='ltr'] main .product-row--flip .product-row-media[data-reveal]:not(.is-
 .demo-call-label { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
 .demo-call-number { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 800; letter-spacing: 0.02em; }
 .demo-call .demo-call-pending { margin: 0; padding: 0.9rem 1rem; border: 2px dashed var(--cyan); border-radius: 14px; color: var(--navy); font-weight: 700; }
-/* Price label and very small line under a price (the key-press phone menu: hero badge and /solutions price box) */
-.price-tag { justify-self: start; font-size: 0.86rem; font-weight: 700; color: var(--navy); }
-.price-fine { margin: 0; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
-.sol-hero-foot .price-fine { margin-inline-start: 1rem; }
-
-/* AI phone bot tab (phone-answering solution page): campaign style, cream box, navy text, white cards, cyan pill */
-.ai-agent { max-width: 46rem; margin-inline: auto; padding: 28px 20px; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); color: var(--navy); }
-@media (min-width: 760px) { .ai-agent { padding: 36px 36px 32px; } }
-.ai-pill { display: inline-block; width: fit-content; background: #0a87a8; color: #fff; font-weight: 700; font-size: 0.88rem; padding: 0.3rem 0.9rem; border-radius: 999px; }
-.ai-title { margin: 0.9rem 0 0.6rem; font-size: clamp(1.35rem, 4.2vw, 1.85rem); color: var(--navy); }
-.ai-text { margin: 0 0 1.4rem; color: var(--navy); font-size: 1.05rem; line-height: 1.65; }
-.ai-prices { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; gap: 12px; }
-@media (min-width: 560px) { .ai-prices { grid-template-columns: 1fr 1fr; gap: 16px; } }
-.ai-price { display: grid; align-content: start; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow); }
-.ai-price-label { font-weight: 700; color: var(--navy); }
-.ai-price strong { font-size: 1.7rem; font-weight: 800; color: var(--navy); }
-.ai-price strong small { font-size: 1rem; font-weight: 500; color: var(--muted); }
-.ai-price-scale { margin: -0.6rem 0 1.4rem; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
-.ai-trial { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
-.ai-trial p { margin: 0; font-weight: 700; color: var(--navy); }

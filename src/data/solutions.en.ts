@@ -2,7 +2,7 @@
 // Faithful to the Hebrew site and rebrand/business-model.md. Prices: the same shekel amounts as Hebrew, in the
 // same places (./prices.ts). Change request 31: monthly-only product prices, and a one-time AI consulting session.
 import type { DayOffer, SolutionSlug, SolutionText } from './solutions';
-import { AI_SESSION, AI_VOICE, money } from './prices';
+import { AI_SESSION, money } from './prices';
 
 const SESSION = money(AI_SESSION, 'en');
 
@@ -42,24 +42,29 @@ export const SOLUTIONS_EN: Record<SolutionSlug, SolutionText> = {
     imageAlt: 'A robot with a headset answering phone calls',
     title: 'Smart phone answering',
     shortTitle: 'Smart phone answering',
-    tagline: 'A key-press phone menu that answers your customers, and an AI voice bot as a separate package',
-    cardText: 'Every call is answered, even when you are busy. A summary of every call arrives in your email.',
+    tagline: 'Two ways to answer your customers on the phone, at the same price',
+    cardText: 'Choose a key-press menu or a smart bot, and no call gets lost.',
     pitch: 'Every call is answered. Your customer gets an organized response, and you get a summary of the call by email.',
     points: ['Answers even when you are busy', 'Routes calls by your business hours', 'A summary of every call straight to your email'],
-    priceTag: 'Key-press menu',
-    priceFine: 'Up to 5 key presses, no API interface',
+    priceTag: 'Key-press menu or smart bot',
+    priceFine: 'Key-press menu: up to 5 key presses, no API interface',
     priceScale: 'This price is for a standard system. The price may change for a system with special complexity.',
-    aiAgent: {
-      tab: 'AI phone bot',
-      pill: 'AI voice agent',
-      title: 'Your customer talks. The bot understands and answers.',
-      text: 'With the key-press menu, your customer presses buttons. Here they just say what they need, in their own words, and the bot answers based on what we write together with you.',
+    phoneTabs: {
+      listLabel: 'Type of phone answering',
       setupLabel: 'Free setup',
-      setupValue: money(AI_VOICE.setup, 'en'),
       packLabel: 'Starter package',
-      packValue: money(AI_VOICE.monthly, 'en'),
-      packPer: `a month for ${AI_VOICE.minutes} minutes`,
-      trial: 'Want to try it before you decide? We can set up a free trial for you.',
+      ivr: {
+        label: 'Key-press menu',
+        sub: 'Your customer presses a key and reaches the right place',
+        text: 'Every call is answered right away, even when you are busy. After the call, a summary lands in your email.',
+        fine: 'Up to 5 key presses, no API interface',
+      },
+      ai: {
+        label: 'Smart bot',
+        sub: 'Your customer talks, the bot understands and answers',
+        text: "You decide what the bot knows, and we write it with you. Your customer doesn't wait in line or hunt for keys.",
+        trial: 'Want to try it before you decide? We can set up a free trial for you.',
+      },
     },
     benefits: [
       'No call gets lost, even when you are in the middle of work',

@@ -46,8 +46,8 @@ export type Solution = {
   priceFine?: string;
   /** Replaces the generic price-scale note under this price (both phone bots: the standard-system note). */
   priceScale?: string;
-  /** The AI phone bot tab (phone answering only). Amounts come from AI_VOICE in ./prices.ts. */
-  aiAgent?: AiAgentTab;
+  /** Phone answering only: the key-press menu and the smart bot tabs. Amounts come from PHONE_PACKAGE in ./prices.ts. */
+  phoneTabs?: PhoneTabs;
   /** Small print on the sub-page about relevant add-ons (official WhatsApp, connecting an existing system). */
   addonNote?: string;
   /** Replaces the scope note under the features tab, for services that are not built from modules. */
@@ -79,19 +79,26 @@ type SolutionBase = Pick<Solution, BaseKey>;
 /** The per-language part of a solution. */
 export type SolutionText = Omit<Solution, BaseKey>;
 
-export type AiAgentTab = {
-  /** Tab button label. */
-  tab: string;
-  pill: string;
-  /** Two sentences: the line break goes after the first period. */
-  title: string;
+/** One of the two phone answering tabs. The price card is the same for both (PHONE_PACKAGE). */
+export type PhoneTab = {
+  label: string;
+  /** One short line under the tab label. Not repeated in `text`. */
+  sub: string;
+  /** One or two short sentences. */
   text: string;
+  /** Small line under the price (the key-press menu limits). */
+  fine?: string;
+  /** Free trial line (the smart bot only). */
+  trial?: string;
+};
+
+export type PhoneTabs = {
+  /** aria-label of the tab list. */
+  listLabel: string;
   setupLabel: string;
-  setupValue: string;
   packLabel: string;
-  packValue: string;
-  packPer: string;
-  trial: string;
+  ivr: PhoneTab;
+  ai: PhoneTab;
 };
 
 export type DayOffer = {

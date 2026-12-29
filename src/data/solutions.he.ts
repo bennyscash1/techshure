@@ -1,7 +1,7 @@
 // Hebrew text of every solution (the default language). The shared fields (slug, icon, image, prices, links)
 // live in ./solutions.ts. Source: rebrand/business-model.md and the current site content.
 import type { DayOffer, SolutionSlug, SolutionText } from './solutions';
-import { AI_SESSION, AI_VOICE, money } from './prices';
+import { AI_SESSION, money } from './prices';
 
 const AI_CONSULTING_SESSION: DayOffer = {
   price: money(AI_SESSION),
@@ -38,24 +38,29 @@ export const SOLUTIONS_HE: Record<SolutionSlug, SolutionText> = {
     imageAlt: 'רובוט עם אוזניות עונה לשיחות טלפון',
     title: 'מענה טלפוני חכם',
     shortTitle: 'מענה טלפוני חכם',
-    tagline: 'תפריט הקשות שעונה ללקוחות, ובוט AI קולי בחבילה נפרדת',
-    cardText: 'כל שיחה נענית, גם כשאתה עסוק. סיכום של כל שיחה מגיע אליך למייל.',
+    tagline: 'שתי דרכים לענות ללקוחות בטלפון, באותו מחיר',
+    cardText: 'בוחרים בין תפריט הקשות לבוט חכם, ואף שיחה לא הולכת לאיבוד.',
     pitch: 'כל שיחה נענית. הלקוח מקבל מענה מסודר, ואתה מקבל סיכום של השיחה במייל.',
     points: ['עונה גם כשאתה עסוק', 'מנתב לפי שעות הפעילות', 'סיכום כל שיחה ישירות למייל'],
-    priceTag: 'תפריט הקשות',
-    priceFine: 'עד 5 לחיצות, ללא ממשק API',
+    priceTag: 'תפריט הקשות או בוט חכם',
+    priceFine: 'בתפריט הקשות: עד 5 לחיצות, ללא ממשק API',
     priceScale: 'המחיר למערכת רגילה. במערכת עם מורכבות מיוחדת המחיר עשוי להשתנות.',
-    aiAgent: {
-      tab: 'בוט AI לטלפון',
-      pill: 'סוכן AI קולי',
-      title: 'הלקוח מדבר. הבוט מבין ועונה.',
-      text: 'בתפריט ההקשות הלקוח לוחץ על מקשים. כאן הוא פשוט אומר מה הוא צריך, במילים שלו, והבוט עונה לו לפי מה שנכתוב יחד איתך.',
+    phoneTabs: {
+      listLabel: 'סוג המענה הטלפוני',
       setupLabel: 'הקמה חינם',
-      setupValue: money(AI_VOICE.setup),
       packLabel: 'חבילת פתיחה',
-      packValue: money(AI_VOICE.monthly),
-      packPer: `לחודש ל-${AI_VOICE.minutes} דקות`,
-      trial: 'רוצה לנסות לפני שמחליטים? אפשר להקים לך התנסות חינם.',
+      ivr: {
+        label: 'תפריט הקשות',
+        sub: 'הלקוח לוחץ על מקש ומגיע למקום הנכון',
+        text: 'כל שיחה נענית מיד, גם כשאתה עסוק. אחרי השיחה מגיע אליך סיכום למייל.',
+        fine: 'עד 5 לחיצות, ללא ממשק API',
+      },
+      ai: {
+        label: 'בוט חכם',
+        sub: 'הלקוח מדבר, הבוט מבין ועונה',
+        text: 'אתה מחליט מה הבוט יודע, ואנחנו כותבים את זה איתך. הלקוח לא מחכה בתור ולא מחפש מקשים.',
+        trial: 'רוצה לנסות לפני שמחליטים? אפשר להקים לך התנסות חינם.',
+      },
     },
     benefits: [
       'אף שיחה לא הולכת לאיבוד, גם כשאתה באמצע עבודה',
