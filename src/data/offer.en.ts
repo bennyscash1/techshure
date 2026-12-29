@@ -1,7 +1,7 @@
 // English modules, add-ons and terms. Same ids and order as ./offer.he.ts.
 // The same shekel amounts as Hebrew (change request 26), from the shared numbers in ./prices.ts.
 import type { Addon, Module, Offer, Term } from './offer';
-import { CONNECT_EXAMPLE, CONNECT_PERCENT, EXTRA_HOUR, OFFICIAL_WHATSAPP_FEE, REFERRAL_CREDIT, money } from './prices';
+import { CONNECT_EXAMPLE, CONNECT_PERCENT, EXTRA_HOUR, OFFICIAL_WHATSAPP_FEE, PHONE_PACKAGE, REFERRAL_CREDIT, money } from './prices';
 
 const ils = (n: number) => money(n, 'en');
 
@@ -108,12 +108,12 @@ const TERMS: Term[] = [
   {
     icon: 'file',
     title: 'Commitment',
-    text: 'A minimum of 12 months.',
+    text: 'A minimum of 12 months. The free trial of the phone bots comes with no commitment.',
   },
   {
     icon: 'chip',
     title: 'Third-party costs',
-    text: 'Servers, AI tools and call minutes are not included in the price. They are charged directly to your credit card, and you receive an estimate in advance. If AI or token costs rise worldwide, the cost rises accordingly.',
+    text: `Servers, AI tools and call minutes are not included in the price. They are charged directly to your credit card, and you receive an estimate in advance. If AI or token costs rise worldwide, the cost rises accordingly. For the phone bots, the ${PHONE_PACKAGE.minutes}-minute package is included in the monthly payment.`,
   },
   {
     icon: 'list',

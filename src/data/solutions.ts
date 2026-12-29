@@ -44,6 +44,8 @@ export type Solution = {
   priceTag?: string;
   /** Very small line directly under the price, wherever the price is shown. */
   priceFine?: string;
+  /** Replaces the generic price-scale note under this price (both phone bots: the standard-system note). */
+  priceScale?: string;
   /** The AI phone bot tab (phone answering only). Amounts come from AI_VOICE in ./prices.ts. */
   aiAgent?: AiAgentTab;
   /** Small print on the sub-page about relevant add-ons (official WhatsApp, connecting an existing system). */
@@ -89,7 +91,6 @@ export type AiAgentTab = {
   packLabel: string;
   packValue: string;
   packPer: string;
-  packNote: string;
   trial: string;
 };
 

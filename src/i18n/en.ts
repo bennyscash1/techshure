@@ -144,6 +144,8 @@ export const en: Dict = {
   blocks: {
     priceFlag: 'Limited-time launch price',
     priceMonthly: 'a month, no setup fee',
+    setupFree: 'Free setup',
+    perMonthMinutes: (minutes: number) => `a month for ${minutes} minutes`,
     priceScale: 'The price depends on the type of product. For a large, complex system, the price will change.',
     termsKicker: 'The small print, in large type',
     termsTitle: 'The terms, with no surprises',
@@ -183,6 +185,8 @@ export const en: Dict = {
     offerBadge: 'A one-time characterization and consulting session:',
     launchBadge: 'Limited-time launch price',
     perMonth: 'a month',
+    perMonthMinutes: (minutes: number) => `a month for ${minutes} minutes`,
+    setupFree: 'Free setup',
     addonsLink: 'Details on the add-ons',
     talk: 'Talk to us on WhatsApp',
     askHezki: 'Ask Hezki',

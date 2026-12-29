@@ -79,7 +79,7 @@ function SolutionView({ s }: { s: Solution }) {
       ),
     },
     // The AI phone bot (phone answering only): right after the overview, so the default tab and all tab ids stay.
-    ...(s.aiAgent ? [{ id: 'ai', label: s.aiAgent.tab, icon: 'bot', content: <AiAgentPanel a={s.aiAgent} /> } satisfies TabDef] : []),
+    ...(s.aiAgent ? [{ id: 'ai', label: s.aiAgent.tab, icon: 'bot', content: <AiAgentPanel a={s.aiAgent} scale={s.priceScale} /> } satisfies TabDef] : []),
     {
       id: 'features',
       label: c.tabFeatures,
@@ -243,17 +243,31 @@ function SolutionView({ s }: { s: Solution }) {
                     <Icon name="coins" size={18} /> {c.offerBadge} <span dir="ltr">{s.offer.price}</span>
                   </a>
                 ) : (
-                  <span className="launch-badge">
-                    <Icon name="bell" size={18} /> {c.launchBadge}
+                  // Two parts: the badge may wrap only between the label and the amount, never inside the amount.
+                  <span className="launch-badge launch-badge--split">
+                    <span className="launch-badge-label">
+                      <Icon name="bell" size={18} /> {c.launchBadge}
+                      {s.price && (
+                        <>
+                          {s.priceTag && <>, {midSentence(s.priceTag, lang)}</>}:
+                        </>
+                      )}
+                    </span>
                     {s.price && (
-                      <>
-                        {s.priceTag && <>, {s.priceTag}</>}: <span dir="ltr">{money(s.price.monthly, lang)}</span> {c.perMonth}
-                      </>
+                      <span className="launch-badge-amount">
+                        <span className="ltr-chunk">{money(s.price.monthly, lang)}</span>{' '}
+                        {s.price.minutes ? c.perMonthMinutes(s.price.minutes) : c.perMonth}
+                      </span>
                     )}
                   </span>
                 )}
+                {s.price?.setup !== undefined && (
+                  <p className="price-setup">
+                    {c.setupFree}: <span className="ltr-chunk">{money(s.price.setup, lang)}</span>
+                  </p>
+                )}
                 {s.price && s.priceFine && <p className="price-fine">{s.priceFine}</p>}
-                <PriceScaleNote className="sol-addon-note" />
+                <PriceScaleNote className="sol-addon-note" text={s.priceScale} />
                 {s.addonNote && (
                   <p className="sol-addon-note">
                     {s.addonNote} <Link to={lp('/modules#addons')}>{c.addonsLink}</Link>
@@ -360,8 +374,13 @@ function SolutionView({ s }: { s: Solution }) {
   );
 }
 
-/** The AI phone bot tab: a voice agent, separate from the key-press menu and with its own price (AI_VOICE). */
-function AiAgentPanel({ a }: { a: AiAgentTab }) {
+/** A label used mid-sentence in English starts lowercase ("..., key-press menu:"); Hebrew has no case. */
+function midSentence(label: string, lang: string) {
+  return lang === 'en' ? label.charAt(0).toLowerCase() + label.slice(1) : label;
+}
+
+/** The AI phone bot tab: a voice agent, separate from the key-press menu but at the same price (AI_VOICE = PHONE_PACKAGE). */
+function AiAgentPanel({ a, scale }: { a: AiAgentTab; scale?: string }) {
   const { t } = useLang();
   // Two sentences: a line break after the first period.
   const cut = a.title.indexOf('. ');
@@ -382,16 +401,19 @@ function AiAgentPanel({ a }: { a: AiAgentTab }) {
       <ul className="ai-prices">
         <li className="ai-price">
           <span className="ai-price-label">{a.setupLabel}</span>
-          <strong dir="ltr">{a.setupValue}</strong>
+          {/* Aligned like the monthly price: the strong follows the page direction, only the amount is LTR. */}
+          <strong>
+            <span className="ltr-chunk">{a.setupValue}</span>
+          </strong>
         </li>
         <li className="ai-price">
           <span className="ai-price-label">{a.packLabel}</span>
           <strong>
-            <span dir="ltr">{a.packValue}</span> <small>{a.packPer}</small>
+            <span className="ltr-chunk">{a.packValue}</span> <small>{a.packPer}</small>
           </strong>
-          <span className="ai-price-note">{a.packNote}</span>
         </li>
       </ul>
+      {scale && <p className="ai-price-scale">{scale}</p>}
       <div className="ai-trial">
         <p>{a.trial}</p>
         <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-accent">

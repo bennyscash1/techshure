@@ -1,7 +1,7 @@
 // Hebrew modules, add-ons and terms. Source: rebrand/business-model.md (sections 4 to 8).
 // The amounts come from ./prices.ts, shared with English and the chat bot.
 import type { Addon, Module, Offer, Term } from './offer';
-import { CONNECT_EXAMPLE, CONNECT_PERCENT, EXTRA_HOUR, OFFICIAL_WHATSAPP_FEE, REFERRAL_CREDIT, money } from './prices';
+import { CONNECT_EXAMPLE, CONNECT_PERCENT, EXTRA_HOUR, OFFICIAL_WHATSAPP_FEE, PHONE_PACKAGE, REFERRAL_CREDIT, money } from './prices';
 
 const MODULES: Module[] = [
   {
@@ -106,12 +106,12 @@ const TERMS: Term[] = [
   {
     icon: 'file',
     title: 'התחייבות',
-    text: 'מינימום 12 חודשים.',
+    text: 'מינימום 12 חודשים. ההתנסות החינמית בבוטים לטלפון היא בלי התחייבות.',
   },
   {
     icon: 'chip',
     title: 'עלויות צד שלישי',
-    text: 'שרתים, כלי AI ודקות שיחה לא כלולים במחיר. הם מחויבים ישירות מכרטיס האשראי שלך, ותקבל הערכה מראש. אם עלויות AI או טוקנים עולות בעולם, העלות עולה בהתאם.',
+    text: `שרתים, כלי AI ודקות שיחה לא כלולים במחיר. הם מחויבים ישירות מכרטיס האשראי שלך, ותקבל הערכה מראש. אם עלויות AI או טוקנים עולות בעולם, העלות עולה בהתאם. בבוטים לטלפון, חבילת ${PHONE_PACKAGE.minutes} הדקות כלולה בתשלום החודשי.`,
   },
   {
     icon: 'list',

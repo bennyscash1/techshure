@@ -783,6 +783,12 @@ main .module.is-in::after {
   animation: sheen 5s linear infinite;
 }
 .launch-badge svg { color: #9a6a12; }
+/* Two flex items: the badge wraps only between the label and the amount; the amount (number, shekel sign, per month) never splits. */
+.launch-badge--split { flex-wrap: wrap; column-gap: 0.35rem; row-gap: 0; }
+.launch-badge-label svg { display: inline-block; vertical-align: -0.2em; margin-inline-end: 0.3rem; }
+.launch-badge-amount { white-space: nowrap; }
+.price-setup { margin: 0; font-weight: 700; color: var(--navy); }
+.sol-hero-foot .price-setup { margin-inline-start: 1rem; font-size: 0.95rem; }
 a.launch-badge, a.launch-badge:hover { text-decoration: none; color: var(--navy-deep); }
 .sol-addon-note { margin: 0.5rem 0 0; max-width: 46ch; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
 .sol-addon-note a { font-weight: 700; white-space: nowrap; }
@@ -1166,6 +1172,6 @@ html[dir='ltr'] main .product-row--flip .product-row-media[data-reveal]:not(.is-
 .ai-price-label { font-weight: 700; color: var(--navy); }
 .ai-price strong { font-size: 1.7rem; font-weight: 800; color: var(--navy); }
 .ai-price strong small { font-size: 1rem; font-weight: 500; color: var(--muted); }
-.ai-price-note { color: var(--muted); font-size: 0.92rem; }
+.ai-price-scale { margin: -0.6rem 0 1.4rem; color: var(--muted); font-size: 0.86rem; line-height: 1.5; }
 .ai-trial { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
 .ai-trial p { margin: 0; font-weight: 700; color: var(--navy); }
