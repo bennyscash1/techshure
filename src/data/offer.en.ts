@@ -1,7 +1,7 @@
 // English modules, add-ons and terms. Same ids and order as ./offer.he.ts.
 // The same shekel amounts as Hebrew (change request 26), from the shared numbers in ./prices.ts.
 import type { Addon, Module, Offer, Term } from './offer';
-import { CONNECT_EXAMPLE, CONNECT_PERCENT, EXTRA_HOUR, OFFICIAL_WHATSAPP_FEE, REFERRAL_CREDIT, money } from './prices';
+import { CONNECT_EXAMPLE, CONNECT_PERCENT, EXTRA_HOUR, OFFICIAL_WHATSAPP_FEE, PHONE_PACKAGE, REFERRAL_CREDIT, money } from './prices';
 
 const ils = (n: number) => money(n, 'en');
 
@@ -9,14 +9,14 @@ const MODULES: Module[] = [
   {
     id: 'phone',
     icon: 'phone',
-    name: 'Phone answering',
+    name: 'Phone answering: key-press menu',
     limits: [
       'One phone number',
-      'Up to 5 branches (a phone menu or topics the bot recognizes)',
-      'Script and information for the bot: up to one page',
+      'Up to 5 branches in a key-press menu',
+      'Script: up to one page',
       'Routing by business hours',
       'Call summary by email to one address',
-      'No connection to an external system (a connection is an add-on)',
+      'No API interface and no connection to an external system',
     ],
   },
   {
@@ -67,7 +67,7 @@ const ADDONS: Addon[] = [
     icon: 'sync',
     title: 'Connecting systems',
     text: `An add-on of ${CONNECT_PERCENT} of the monthly payment of the more expensive product of the two.`,
-    example: `Phone answering + a connection to an existing CRM = ${ils(CONNECT_EXAMPLE.monthly)} a month`,
+    example: `A CRM / ERP system + a connection to an existing system = ${ils(CONNECT_EXAMPLE.monthly)} a month`,
     note: 'Condition: the existing system has a documented API. Without a documented API, the price is set by the specification. With the WhatsApp AI Agent, connecting to the CRM you already have is part of the product.',
   },
   {
@@ -108,12 +108,12 @@ const TERMS: Term[] = [
   {
     icon: 'file',
     title: 'Commitment',
-    text: 'A minimum of 12 months.',
+    text: 'A minimum of 12 months. The free trial of the phone bots comes with no commitment.',
   },
   {
     icon: 'chip',
     title: 'Third-party costs',
-    text: 'Servers, AI tools and call minutes are not included in the price. They are charged directly to your credit card, and you receive an estimate in advance. If AI or token costs rise worldwide, the cost rises accordingly.',
+    text: `Servers, AI tools and call minutes are not included in the price. They are charged directly to your credit card, and you receive an estimate in advance. If AI or token costs rise worldwide, the cost rises accordingly. For the phone bots, the ${PHONE_PACKAGE.minutes}-minute package is included in the monthly payment.`,
   },
   {
     icon: 'list',

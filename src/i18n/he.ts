@@ -148,6 +148,9 @@ export const he = {
   blocks: {
     priceFlag: 'מחיר השקה לזמן מוגבל',
     priceMonthly: 'לחודש, בלי דמי הקמה',
+    /** The phone bots: free setup, and the monthly price covers a package of minutes. */
+    setupFree: 'הקמה חינם',
+    perMonthMinutes: (minutes: number) => `לחודש ל-${minutes} דקות`,
     priceScale: 'המחיר בהתאם לסוג המוצר, ואם זו מערכת גדולה ומסועפת המחיר ישתנה.',
     termsKicker: 'האותיות הקטנות, בגדול',
     termsTitle: 'התנאים, בלי הפתעות',
@@ -187,6 +190,8 @@ export const he = {
     offerBadge: 'שיחת אפיון וייעוץ חד פעמית:',
     launchBadge: 'מחיר השקה לזמן מוגבל',
     perMonth: 'לחודש',
+    perMonthMinutes: (minutes: number) => `לחודש ל-${minutes} דקות`,
+    setupFree: 'הקמה חינם',
     addonsLink: 'לפרטים על התוספות',
     talk: 'דברו איתנו בוואטסאפ',
     askHezki: 'שאלו את חזקי',

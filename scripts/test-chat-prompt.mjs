@@ -50,7 +50,7 @@ const shekels = (text, re) => [...text.matchAll(re)].map((x) => Number(x[1].repl
 const heAmounts = shekels(he, /(\d{1,3}(?:,\d{3})*)\s*₪/g);
 const enAmounts = shekels(en, /₪(\d{1,3}(?:,\d{3})*)/g);
 check(`English prompt quotes the same shekel amounts as Hebrew (${[...new Set(heAmounts)].join(', ')})`, heAmounts.length > 0 && JSON.stringify(heAmounts) === JSON.stringify(enAmounts));
-check('English prompt writes amounts as "₪399" (symbol first), never "399 ₪"', !/\d\s*₪/.test(en) && en.includes('₪399 a month'));
+check('English prompt writes amounts as "₪199" (symbol first), never "199 ₪"', !/\d\s*₪/.test(en) && en.includes('₪199 a month'));
 check('English prompt: no dollars', !/\$\s?\d|USD|dollar/i.test(en));
 check('English prompt: the AI session is ₪499, one-time and not a launch price', en.includes('consulting session for ₪499') && en.includes('Never call ₪499 a "launch price"'));
 check('English prompt: launch price rule', en.includes('These are limited-time launch prices.') && en.includes('Never quote a regular or future price'));
@@ -61,7 +61,12 @@ check('English prompt: Shabbat only in the "never mention" rule', (en.match(/Sha
 check('English prompt: "cheap" only in the rule that forbids it', en.split('\n').filter((l) => /cheap/i.test(l)).every((l) => l.startsWith('- Never use the words')));
 check('English prompt links to the English pages', en.includes('/en/solutions/ai-consulting') && en.includes('/en/modules') && !/[^n]\/solutions\//.test(en.replace(/\/en\/solutions\//g, '')));
 check('English prompt uses the English address and hours', en.includes('9 Jabotinsky St., Bnei Brak') && en.includes('9:00 to 17:00'));
-check('Hebrew prompt quotes the monthly-only prices', he.includes('399 ₪ לחודש') && !/הקמה \d/.test(he));
+check('Hebrew prompt quotes the monthly-only prices (WhatsApp and CRM at 199, none at 399)', he.includes('199 ₪ לחודש') && !he.includes('399') && !en.includes('399') && !/הקמה \d/.test(he));
+check('Both prompts quote the key-press phone menu: free setup, 99 a month for 100 minutes', he.includes('ללא ממשק API): הקמה חינם (0 ₪), ו-99 ₪ לחודש ל-100 דקות') && en.includes('no API interface): free setup (₪0), and ₪99 a month for 100 minutes'));
+check('Both prompts quote the AI phone bot: free setup, starter package of 100 minutes for 99 a month', he.includes('הקמה חינם (0 ₪), וחבילת פתיחה של 100 דקות ב-99 ₪ לחודש') && en.includes('free setup (₪0), and a starter package of 100 minutes for ₪99 a month'));
+check('Both prompts carry the phone bots complexity note', he.includes('המחיר למערכת רגילה. במערכת עם מורכבות מיוחדת המחיר עשוי להשתנות.') && en.includes('this price is for a standard system. The price may change for a system with special complexity.'));
+check('Both prompts: 100-minute package included, free trial with no commitment', he.includes('חבילת 100 הדקות כלולה בתשלום החודשי') && he.includes('ההתנסות החינמית בבוטים לטלפון היא בלי התחייבות') && en.includes('the 100-minute package is included in the monthly payment') && en.includes('The free trial of the phone bots comes with no commitment'));
+check('Connection example is the CRM at 299 (199 + 50% = 298.5, rounded up), not phone answering', he.includes('מערכת CRM / ERP + חיבור למערכת קיימת = 299 ₪ בחודש') && en.includes('a CRM / ERP system + a connection to an existing system = ₪299 a month'));
 check('Neither prompt quotes a setup amount', !/setup ₪\d/.test(en));
 
 // Leads: language of the "not given" word and of the transcript fallback.

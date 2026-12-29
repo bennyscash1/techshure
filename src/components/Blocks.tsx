@@ -34,8 +34,13 @@ export function SectionHead({ kicker, title, children, center }: { kicker?: stri
   );
 }
 
-/** Price box (monthly payment only, change request 31) on the /solutions list. The same shekel amounts in both languages, formatted per language. */
-export function PriceBox({ price }: { price: Price }) {
+/**
+ * Price box (monthly payment only, change request 31) on the /solutions list. The same shekel amounts in both languages, formatted per language.
+ * `tag` names the offer the price belongs to, `fine` is a very small line directly under the price.
+ * A price with `setup` and `minutes` (the phone bots) shows the free setup and the minutes in the monthly package.
+ * `scale` replaces the generic price-scale note.
+ */
+export function PriceBox({ price, tag, fine, scale }: { price: Price; tag?: string; fine?: string; scale?: string }) {
   const { lang, t } = useLang();
   const b = t.blocks;
   const format = (n: number) => money(n, lang);
@@ -43,20 +48,30 @@ export function PriceBox({ price }: { price: Price }) {
     <div className="price-box">
       <span className="price-flag">{b.priceFlag}</span>
       <div className="price-rows">
+        {tag && <span className="price-tag">{tag}</span>}
+        {price.setup !== undefined && (
+          <p className="price-setup">
+            {b.setupFree}: <span className="ltr-chunk">{format(price.setup)}</span>
+          </p>
+        )}
         <div className="price-row">
           <span className="price-now"><CountUp value={price.monthly} format={format} /></span>
-          <span className="price-label">{b.priceMonthly}</span>
+          <span className="price-label">{price.minutes ? b.perMonthMinutes(price.minutes) : b.priceMonthly}</span>
         </div>
+        {fine && <p className="price-fine">{fine}</p>}
       </div>
-      <PriceScaleNote />
+      <PriceScaleNote text={scale} />
     </div>
   );
 }
 
-/** "The price depends on the product type; a large, complex system changes the price." Shown wherever a price is. */
-export function PriceScaleNote({ className = 'price-scale' }: { className?: string }) {
+/**
+ * "The price depends on the product type; a large, complex system changes the price." Shown wherever a price is.
+ * `text` replaces it for one product (the phone bots: the standard-system note), so there are never two similar notes.
+ */
+export function PriceScaleNote({ className = 'price-scale', text }: { className?: string; text?: string }) {
   const { t } = useLang();
-  return <p className={className}>{t.blocks.priceScale}</p>;
+  return <p className={className}>{text ?? t.blocks.priceScale}</p>;
 }
 
 export function PriceNote() {

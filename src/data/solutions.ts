@@ -40,6 +40,14 @@ export type Solution = {
   /** Monthly-only price. Missing for the custom system (priced in a call) and the AI consulting (a one-time session, see offer). */
   price?: Price;
   priceNote?: string;
+  /** Short label next to the price, when the page has more than one offer (the key-press phone menu). */
+  priceTag?: string;
+  /** Very small line directly under the price, wherever the price is shown. */
+  priceFine?: string;
+  /** Replaces the generic price-scale note under this price (both phone bots: the standard-system note). */
+  priceScale?: string;
+  /** Phone answering only: the key-press menu and the smart bot tabs. Amounts come from PHONE_PACKAGE in ./prices.ts. */
+  phoneTabs?: PhoneTabs;
   /** Small print on the sub-page about relevant add-ons (official WhatsApp, connecting an existing system). */
   addonNote?: string;
   /** Replaces the scope note under the features tab, for services that are not built from modules. */
@@ -70,6 +78,38 @@ type BaseKey = 'slug' | 'anchor' | 'icon' | 'image' | 'price' | 'allWeek' | 'rel
 type SolutionBase = Pick<Solution, BaseKey>;
 /** The per-language part of a solution. */
 export type SolutionText = Omit<Solution, BaseKey>;
+
+/** One of the two phone answering tabs. The price card is the same for both (PHONE_PACKAGE). */
+export type PhoneTab = {
+  label: string;
+  /** One short line under the tab label. Not repeated in `text`. */
+  sub: string;
+  /** One or two short sentences. */
+  text: string;
+  /** Small line under the price (the key-press menu limits). */
+  fine?: string;
+  /** Free trial line (the smart bot only). */
+  trial?: string;
+  /** "How it works": two or three short points under the button. */
+  how: IconItem[];
+  /** A short sample call. `biz` is the system or bot, `caller` speaks, `key` is a key press (text = the key). */
+  example: { who: 'biz' | 'caller' | 'key'; label: string; text: string }[];
+};
+
+export type PhoneTabs = {
+  /** aria-label of the tab list. */
+  listLabel: string;
+  setupLabel: string;
+  packLabel: string;
+  /** Heading of the "how it works" block in each tab. */
+  howTitle: string;
+  /** Small label above the sample call in each tab. */
+  exampleTitle: string;
+  /** Shared, shown once under the tabs: when each option fits. Does not repeat the price or the tab points. */
+  fit: { title: string; items: { label: string; text: string }[] };
+  ivr: PhoneTab;
+  ai: PhoneTab;
+};
 
 export type DayOffer = {
   /** Shown as is, for example "499 ₪". */

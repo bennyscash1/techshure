@@ -1,20 +1,20 @@
 // Hebrew modules, add-ons and terms. Source: rebrand/business-model.md (sections 4 to 8).
 // The amounts come from ./prices.ts, shared with English and the chat bot.
 import type { Addon, Module, Offer, Term } from './offer';
-import { CONNECT_EXAMPLE, CONNECT_PERCENT, EXTRA_HOUR, OFFICIAL_WHATSAPP_FEE, REFERRAL_CREDIT, money } from './prices';
+import { CONNECT_EXAMPLE, CONNECT_PERCENT, EXTRA_HOUR, OFFICIAL_WHATSAPP_FEE, PHONE_PACKAGE, REFERRAL_CREDIT, money } from './prices';
 
 const MODULES: Module[] = [
   {
     id: 'phone',
     icon: 'phone',
-    name: 'מענה טלפוני',
+    name: 'מענה טלפוני: תפריט הקשות',
     limits: [
       'מספר טלפון אחד',
-      'עד 5 ענפים (תפריט הקשות או נושאים שהבוט מזהה)',
-      'תסריט ומידע לבוט: עד עמוד אחד',
+      'עד 5 ענפים בתפריט הקשות',
+      'תסריט: עד עמוד אחד',
       'ניתוב לפי שעות פעילות',
       'סיכום שיחה במייל לכתובת אחת',
-      'ללא חיבור למערכת חיצונית (חיבור הוא תוספת)',
+      'ללא ממשק API וללא חיבור למערכת חיצונית',
     ],
   },
   {
@@ -65,7 +65,7 @@ const ADDONS: Addon[] = [
     icon: 'sync',
     title: 'חיבור בין מערכות',
     text: `תוספת של ${CONNECT_PERCENT} מהתשלום החודשי של המוצר היקר מביניהם.`,
-    example: `מענה טלפוני + חיבור ל-CRM קיים = ${money(CONNECT_EXAMPLE.monthly)} בחודש`,
+    example: `מערכת CRM / ERP + חיבור למערכת קיימת = ${money(CONNECT_EXAMPLE.monthly)} בחודש`,
     note: 'תנאי: למערכת הקיימת יש API מתועד. בלי API מתועד, המחיר נקבע לפי אפיון. בסוכן ה-AI לוואטסאפ, החיבור ל-CRM שכבר יש לך הוא חלק מהמוצר.',
   },
   {
@@ -106,12 +106,12 @@ const TERMS: Term[] = [
   {
     icon: 'file',
     title: 'התחייבות',
-    text: 'מינימום 12 חודשים.',
+    text: 'מינימום 12 חודשים. ההתנסות החינמית בבוטים לטלפון היא בלי התחייבות.',
   },
   {
     icon: 'chip',
     title: 'עלויות צד שלישי',
-    text: 'שרתים, כלי AI ודקות שיחה לא כלולים במחיר. הם מחויבים ישירות מכרטיס האשראי שלך, ותקבל הערכה מראש. אם עלויות AI או טוקנים עולות בעולם, העלות עולה בהתאם.',
+    text: `שרתים, כלי AI ודקות שיחה לא כלולים במחיר. הם מחויבים ישירות מכרטיס האשראי שלך, ותקבל הערכה מראש. אם עלויות AI או טוקנים עולות בעולם, העלות עולה בהתאם. בבוטים לטלפון, חבילת ${PHONE_PACKAGE.minutes} הדקות כלולה בתשלום החודשי.`,
   },
   {
     icon: 'list',
