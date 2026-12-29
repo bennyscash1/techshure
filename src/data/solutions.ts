@@ -40,6 +40,12 @@ export type Solution = {
   /** Monthly-only price. Missing for the custom system (priced in a call) and the AI consulting (a one-time session, see offer). */
   price?: Price;
   priceNote?: string;
+  /** Short label next to the price, when the page has more than one offer (the key-press phone menu). */
+  priceTag?: string;
+  /** Very small line directly under the price, wherever the price is shown. */
+  priceFine?: string;
+  /** The AI phone bot tab (phone answering only). Amounts come from AI_VOICE in ./prices.ts. */
+  aiAgent?: AiAgentTab;
   /** Small print on the sub-page about relevant add-ons (official WhatsApp, connecting an existing system). */
   addonNote?: string;
   /** Replaces the scope note under the features tab, for services that are not built from modules. */
@@ -70,6 +76,22 @@ type BaseKey = 'slug' | 'anchor' | 'icon' | 'image' | 'price' | 'allWeek' | 'rel
 type SolutionBase = Pick<Solution, BaseKey>;
 /** The per-language part of a solution. */
 export type SolutionText = Omit<Solution, BaseKey>;
+
+export type AiAgentTab = {
+  /** Tab button label. */
+  tab: string;
+  pill: string;
+  /** Two sentences: the line break goes after the first period. */
+  title: string;
+  text: string;
+  setupLabel: string;
+  setupValue: string;
+  packLabel: string;
+  packValue: string;
+  packPer: string;
+  packNote: string;
+  trial: string;
+};
 
 export type DayOffer = {
   /** Shown as is, for example "499 ₪". */

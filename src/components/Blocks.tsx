@@ -34,8 +34,11 @@ export function SectionHead({ kicker, title, children, center }: { kicker?: stri
   );
 }
 
-/** Price box (monthly payment only, change request 31) on the /solutions list. The same shekel amounts in both languages, formatted per language. */
-export function PriceBox({ price }: { price: Price }) {
+/**
+ * Price box (monthly payment only, change request 31) on the /solutions list. The same shekel amounts in both languages, formatted per language.
+ * `tag` names the offer the price belongs to, `fine` is a very small line directly under the price.
+ */
+export function PriceBox({ price, tag, fine }: { price: Price; tag?: string; fine?: string }) {
   const { lang, t } = useLang();
   const b = t.blocks;
   const format = (n: number) => money(n, lang);
@@ -43,10 +46,12 @@ export function PriceBox({ price }: { price: Price }) {
     <div className="price-box">
       <span className="price-flag">{b.priceFlag}</span>
       <div className="price-rows">
+        {tag && <span className="price-tag">{tag}</span>}
         <div className="price-row">
           <span className="price-now"><CountUp value={price.monthly} format={format} /></span>
           <span className="price-label">{b.priceMonthly}</span>
         </div>
+        {fine && <p className="price-fine">{fine}</p>}
       </div>
       <PriceScaleNote />
     </div>

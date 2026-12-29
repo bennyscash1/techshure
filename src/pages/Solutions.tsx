@@ -74,7 +74,7 @@ export default function Solutions() {
                   )}
                 </ul>
                 {s.price ? (
-                  <PriceBox price={s.price} />
+                  <PriceBox price={s.price} tag={s.priceTag} fine={s.priceFine} />
                 ) : (
                   <p className="custom-price">
                     <Icon name="phone" size={18} />

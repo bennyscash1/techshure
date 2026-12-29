@@ -2,7 +2,7 @@
 // Faithful to the Hebrew site and rebrand/business-model.md. Prices: the same shekel amounts as Hebrew, in the
 // same places (./prices.ts). Change request 31: monthly-only product prices, and a one-time AI consulting session.
 import type { DayOffer, SolutionSlug, SolutionText } from './solutions';
-import { AI_SESSION, money } from './prices';
+import { AI_SESSION, AI_VOICE, money } from './prices';
 
 const SESSION = money(AI_SESSION, 'en');
 
@@ -42,11 +42,25 @@ export const SOLUTIONS_EN: Record<SolutionSlug, SolutionText> = {
     imageAlt: 'A robot with a headset answering phone calls',
     title: 'Smart phone answering',
     shortTitle: 'Smart phone answering',
-    tagline: 'A phone menu and an AI bot that answers your customers',
+    tagline: 'A key-press phone menu that answers your customers, and an AI voice bot as a separate package',
     cardText: 'Every call is answered, even when you are busy. A summary of every call arrives in your email.',
     pitch: 'Every call is answered. Your customer gets an organized response, and you get a summary of the call by email.',
     points: ['Answers even when you are busy', 'Routes calls by your business hours', 'A summary of every call straight to your email'],
-    addonNote: 'Connecting to a system you already use, such as a CRM or an appointment calendar, is an add-on, provided it has a documented API.',
+    priceTag: 'Key-press menu',
+    priceFine: 'Up to 5 key presses, no API interface',
+    aiAgent: {
+      tab: 'AI phone bot',
+      pill: 'AI voice agent',
+      title: 'Your customer talks. The bot understands and answers.',
+      text: 'With the key-press menu, your customer presses buttons. Here they just say what they need, in their own words, and the bot answers based on what we write together with you.',
+      setupLabel: 'Setup',
+      setupValue: money(AI_VOICE.setup, 'en'),
+      packLabel: 'Starter package',
+      packValue: money(AI_VOICE.monthly, 'en'),
+      packPer: 'a month',
+      packNote: `${AI_VOICE.minutes} call minutes a month`,
+      trial: 'Want to try it before you decide? We can set up a free trial for you.',
+    },
     benefits: [
       'No call gets lost, even when you are in the middle of work',
       'Your customer gets an organized, professional response from the first moment',
@@ -62,14 +76,13 @@ export const SOLUTIONS_EN: Record<SolutionSlug, SolutionText> = {
     overview: {
       intro: [
         'Every unanswered call is a customer who went to a competitor. Smart phone answering picks up for you, in a pleasant, clear voice, understands what the customer needs and sends them to the right place.',
-        'The system combines an organized phone menu with an AI bot that understands questions in everyday language. It knows your business hours, answers the common questions, and sends you a summary of every call, so you always know who called and what they wanted.',
+        'An organized key-press menu answers the customer and routes them by what they choose. It knows your business hours, answers the common questions, and sends you a summary of every call, so you always know who called and what they wanted.',
       ],
       before: ['Calls go unanswered when you are busy or in a meeting', 'Customers try again and again, then give up', 'No record of who called and why', 'The same questions all day long'],
       after: ['Every call gets an immediate, organized response', 'The customer is routed to exactly what they need', 'A written summary of every call waits in your email', 'Common questions are answered automatically, and you are free to work'],
     },
     features: [
       { icon: 'list', title: 'An organized phone menu', text: 'Up to 5 clear branches, such as sales, service, appointments or general information, in the standard scope.' },
-      { icon: 'bot', title: 'An AI bot that understands everyday language', text: 'The customer speaks naturally, and the bot identifies the topic and answers, based on a script and information we write together with you.' },
       { icon: 'clock', title: 'Routing by business hours', text: 'During working hours the call reaches you, and outside them the customer gets a tailored response.' },
       { icon: 'mail', title: 'Call summary by email', text: 'After every call you receive a summary: who called, what they asked for and what needs to be done.' },
       { icon: 'mic', title: 'A pleasant, professional voice', text: 'Wording that suits your business and your audience, respectful and precise.' },
@@ -88,9 +101,9 @@ export const SOLUTIONS_EN: Record<SolutionSlug, SolutionText> = {
       { icon: 'book', who: 'Institutions and nonprofits', text: 'An organized response for parents, donors and callers, with routing by topic and by time.' },
     ],
     integrations: [
-      { icon: 'db', title: 'Connection to a CRM / ERP system', text: 'Every call is automatically recorded as a customer card or a lead in the system that runs your business.', to: '/solutions/crm-erp' },
+      { icon: 'db', title: 'Connection to a CRM / ERP system', text: 'In an extended product, every call is automatically recorded as a customer card or a lead in the system that runs your business.', to: '/solutions/crm-erp' },
       { icon: 'chat', title: 'Follow-up on WhatsApp', text: 'The customer receives a WhatsApp message with the next steps, a link or more information.', to: '/solutions/whatsapp-bot' },
-      { icon: 'sync', title: 'Connection to an existing system', text: 'Already have a system? We connect it, provided it has a documented API.', to: '/modules#addons' },
+      { icon: 'sync', title: 'Connection to an existing system', text: 'Already have a system? In an extended product we connect it, provided it has a documented API.', to: '/modules#addons' },
       { icon: 'grid', title: 'Module scope', text: 'Exactly what is included in the standard scope of phone answering.', to: '/modules#phone' },
     ],
     faq: [
@@ -103,7 +116,7 @@ export const SOLUTIONS_EN: Record<SolutionSlug, SolutionText> = {
     ],
     service: 'Smart phone answering',
     metaTitle: 'Smart phone answering | Technology for your business | Tech-shure',
-    metaDescription: 'Smart phone answering for your business: a phone menu and an AI bot that answers your customers, routing by business hours and a summary of every call by email. Active 24/7, maintained by Tech-shure.',
+    metaDescription: 'Smart phone answering for your business: a key-press menu that answers your customers, routing by business hours and a summary of every call by email, and an AI voice bot as a separate package. Active 24/7, maintained by Tech-shure.',
   },
 
   'whatsapp-bot': {

@@ -7,14 +7,21 @@ export type Price = { monthly: number };
 
 /** Limited-time price of each product with a fixed price: a monthly payment only. */
 export const PRODUCT_PRICES = {
-  phone: { monthly: 399 },
+  /** Phone answering: the key-press menu (IVR), up to 5 key presses, no API interface. */
+  phone: { monthly: 99 },
   whatsapp: { monthly: 399 },
   crm: { monthly: 399 },
   /** Landing page, or email automation. No new price was given (change request 31): the existing monthly amount stays. */
   landing: { monthly: 125 },
 } satisfies Record<string, Price>;
 
-/** The monthly amount quoted on the home page. */
+/**
+ * The AI phone bot: a voice agent that talks with callers, a separate offer from the key-press menu.
+ * Setup at 0 and a starter package of minutes a month. No overage rate or trial length was given: do not add one.
+ */
+export const AI_VOICE = { setup: 0, monthly: 100, minutes: 100 };
+
+/** The monthly amount quoted on the home page (the key-press phone menu). */
 export const HOME_MONTHLY = PRODUCT_PRICES.phone.monthly;
 
 /** An additional work hour. */
@@ -33,9 +40,12 @@ export const AI_SESSION = 499;
 export const CONNECT_RATE = 0.5;
 export const CONNECT_PERCENT = `${CONNECT_RATE * 100}%`;
 
-/** Example: phone answering + a connection to an existing CRM, a month (rounded to a whole shekel). */
+/**
+ * Example: a CRM / ERP system + a connection to an existing system, a month (rounded to a whole shekel).
+ * Not phone answering: the key-press menu has no API interface.
+ */
 export const CONNECT_EXAMPLE: Price = {
-  monthly: Math.round(PRODUCT_PRICES.phone.monthly * (1 + CONNECT_RATE)),
+  monthly: Math.round(PRODUCT_PRICES.crm.monthly * (1 + CONNECT_RATE)),
 };
 
 /** The amount alone, with the en-US thousands separator: 3750 -> "3,750". */

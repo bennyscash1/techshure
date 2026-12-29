@@ -1149,3 +1149,23 @@ html[dir='ltr'] main .product-row--flip .product-row-media[data-reveal]:not(.is-
 .demo-call-label { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; }
 .demo-call-number { font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 800; letter-spacing: 0.02em; }
 .demo-call .demo-call-pending { margin: 0; padding: 0.9rem 1rem; border: 2px dashed var(--cyan); border-radius: 14px; color: var(--navy); font-weight: 700; }
+/* Price label and very small line under a price (the key-press phone menu: hero badge and /solutions price box) */
+.price-tag { justify-self: start; font-size: 0.86rem; font-weight: 700; color: var(--navy); }
+.price-fine { margin: 0; color: var(--muted); font-size: 0.74rem; line-height: 1.4; }
+.sol-hero-foot .price-fine { margin-inline-start: 1rem; }
+
+/* AI phone bot tab (phone-answering solution page): campaign style, cream box, navy text, white cards, cyan pill */
+.ai-agent { max-width: 46rem; margin-inline: auto; padding: 28px 20px; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); color: var(--navy); }
+@media (min-width: 760px) { .ai-agent { padding: 36px 36px 32px; } }
+.ai-pill { display: inline-block; width: fit-content; background: #0a87a8; color: #fff; font-weight: 700; font-size: 0.88rem; padding: 0.3rem 0.9rem; border-radius: 999px; }
+.ai-title { margin: 0.9rem 0 0.6rem; font-size: clamp(1.35rem, 4.2vw, 1.85rem); color: var(--navy); }
+.ai-text { margin: 0 0 1.4rem; color: var(--navy); font-size: 1.05rem; line-height: 1.65; }
+.ai-prices { list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 560px) { .ai-prices { grid-template-columns: 1fr 1fr; gap: 16px; } }
+.ai-price { display: grid; align-content: start; gap: 2px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; box-shadow: var(--shadow); }
+.ai-price-label { font-weight: 700; color: var(--navy); }
+.ai-price strong { font-size: 1.7rem; font-weight: 800; color: var(--navy); }
+.ai-price strong small { font-size: 1rem; font-weight: 500; color: var(--muted); }
+.ai-price-note { color: var(--muted); font-size: 0.92rem; }
+.ai-trial { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.ai-trial p { margin: 0; font-weight: 700; color: var(--navy); }

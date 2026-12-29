@@ -62,6 +62,9 @@ check('English prompt: "cheap" only in the rule that forbids it', en.split('\n')
 check('English prompt links to the English pages', en.includes('/en/solutions/ai-consulting') && en.includes('/en/modules') && !/[^n]\/solutions\//.test(en.replace(/\/en\/solutions\//g, '')));
 check('English prompt uses the English address and hours', en.includes('9 Jabotinsky St., Bnei Brak') && en.includes('9:00 to 17:00'));
 check('Hebrew prompt quotes the monthly-only prices', he.includes('399 ₪ לחודש') && !/הקמה \d/.test(he));
+check('Both prompts quote the key-press phone menu at 99 a month', he.includes('ללא ממשק API): 99 ₪ לחודש') && en.includes('no API interface): ₪99 a month'));
+check('Both prompts quote the AI phone bot: setup 0, starter package of 100 minutes for 100 a month', he.includes('הקמה ב-0 ₪') && he.includes('חבילת פתיחה של 100 דקות ב-100 ₪ לחודש') && en.includes('setup costs ₪0') && en.includes('starter package of 100 minutes for ₪100 a month'));
+check('Connection example is the CRM at 599, not phone answering', he.includes('מערכת CRM / ERP + חיבור למערכת קיימת = 599 ₪ בחודש') && en.includes('a CRM / ERP system + a connection to an existing system = ₪599 a month'));
 check('Neither prompt quotes a setup amount', !/setup ₪\d/.test(en));
 
 // Leads: language of the "not given" word and of the transcript fallback.

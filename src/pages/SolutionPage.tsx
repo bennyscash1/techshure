@@ -8,7 +8,7 @@ import { Icon } from '../components/Icon';
 import { SplitWords, TiltCard, useSpotlight } from '../components/Motion';
 import { Tabs, type TabDef } from '../components/Tabs';
 import { CONTACT, DEMO_PHONE } from '../data/site';
-import { getSolution, getSolutions, type Solution } from '../data/solutions';
+import { getSolution, getSolutions, type AiAgentTab, type Solution } from '../data/solutions';
 import { useLang } from '../i18n';
 import { useSeo } from '../i18n/seo';
 
@@ -78,6 +78,8 @@ function SolutionView({ s }: { s: Solution }) {
         </div>
       ),
     },
+    // The AI phone bot (phone answering only): right after the overview, so the default tab and all tab ids stay.
+    ...(s.aiAgent ? [{ id: 'ai', label: s.aiAgent.tab, icon: 'bot', content: <AiAgentPanel a={s.aiAgent} /> } satisfies TabDef] : []),
     {
       id: 'features',
       label: c.tabFeatures,
@@ -245,11 +247,12 @@ function SolutionView({ s }: { s: Solution }) {
                     <Icon name="bell" size={18} /> {c.launchBadge}
                     {s.price && (
                       <>
-                        : <span dir="ltr">{money(s.price.monthly, lang)}</span> {c.perMonth}
+                        {s.priceTag && <>, {s.priceTag}</>}: <span dir="ltr">{money(s.price.monthly, lang)}</span> {c.perMonth}
                       </>
                     )}
                   </span>
                 )}
+                {s.price && s.priceFine && <p className="price-fine">{s.priceFine}</p>}
                 <PriceScaleNote className="sol-addon-note" />
                 {s.addonNote && (
                   <p className="sol-addon-note">
@@ -354,6 +357,48 @@ function SolutionView({ s }: { s: Solution }) {
         defaultService={s.service}
       />
     </>
+  );
+}
+
+/** The AI phone bot tab: a voice agent, separate from the key-press menu and with its own price (AI_VOICE). */
+function AiAgentPanel({ a }: { a: AiAgentTab }) {
+  const { t } = useLang();
+  // Two sentences: a line break after the first period.
+  const cut = a.title.indexOf('. ');
+  const [first, second] = cut < 0 ? [a.title, ''] : [a.title.slice(0, cut + 1), a.title.slice(cut + 2)];
+  return (
+    <div className="ai-agent">
+      <span className="ai-pill">{a.pill}</span>
+      <h3 className="ai-title">
+        {first}
+        {second && (
+          <>
+            <br />
+            {second}
+          </>
+        )}
+      </h3>
+      <p className="ai-text">{a.text}</p>
+      <ul className="ai-prices">
+        <li className="ai-price">
+          <span className="ai-price-label">{a.setupLabel}</span>
+          <strong dir="ltr">{a.setupValue}</strong>
+        </li>
+        <li className="ai-price">
+          <span className="ai-price-label">{a.packLabel}</span>
+          <strong>
+            <span dir="ltr">{a.packValue}</span> <small>{a.packPer}</small>
+          </strong>
+          <span className="ai-price-note">{a.packNote}</span>
+        </li>
+      </ul>
+      <div className="ai-trial">
+        <p>{a.trial}</p>
+        <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-accent">
+          <Icon name="chat" size={18} /> {t.solutionPage.talk}
+        </a>
+      </div>
+    </div>
   );
 }
 
