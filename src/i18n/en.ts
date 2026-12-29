@@ -60,6 +60,7 @@ export const en: Dict = {
   notFound: {
     title: 'Page not found',
     back: 'Back to the home page',
+    imageAlt: 'A robot with a magnifying glass looking for the way',
   },
 
   home: {
@@ -120,6 +121,7 @@ export const en: Dict = {
 
   modules: {
     kicker: 'Modules',
+    imageAlt: 'A robot presenting tiles of tools to choose from',
     titleLabel: 'What you get with every tool, exactly',
     titleA: 'What you get with every tool,',
     titleB: 'exactly',

@@ -5,6 +5,7 @@ import type { PostSummary } from '../blog/post';
 import { BLOG_DESCRIPTION, BLOG_TITLE, blogJsonLd, blogUrl } from '../blog/seo';
 import { BLOG_UI, cachedList, fetchPosts } from '../blog/ui';
 import { useSeo } from '../i18n/seo';
+import blogImg from '../assets/pages/blog.webp';
 
 type State = { status: 'loading' } | { status: 'ready'; posts: PostSummary[] } | { status: 'error' };
 
@@ -34,6 +35,7 @@ export default function BlogList() {
           <span className="kicker">{BLOG_UI.kicker}</span>
           <h1>{BLOG_UI.title}</h1>
           <p className="hero-lead">{BLOG_UI.lead}</p>
+          <img src={blogImg} alt={BLOG_UI.imageAlt} className="page-art" width={1200} height={896} loading="eager" decoding="async" />
         </div>
       </section>
 

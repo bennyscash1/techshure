@@ -57,7 +57,7 @@ export default function Solutions() {
           {solutions.map((s, i) => (
             <article key={s.slug} id={s.anchor} className={`product-row${i % 2 ? ' product-row--flip' : ''}`}>
               <TiltCard className="product-row-media">
-                <img src={s.image} alt={s.imageAlt} loading={i ? 'lazy' : 'eager'} />
+                <img src={s.image} alt={s.imageAlt} width={1200} height={896} loading={i ? 'lazy' : 'eager'} decoding="async" />
               </TiltCard>
               <div className="product-row-copy">
                 <span className="card-icon"><Icon name={s.icon} size={24} /></span>

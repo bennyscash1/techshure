@@ -35,7 +35,7 @@ const SHARED_STEPS_END = [
 
 export const SOLUTIONS_HE: Record<SolutionSlug, SolutionText> = {
   'phone-answering': {
-    imageAlt: 'רובוט עם אוזניות עונה לשיחות טלפון',
+    imageAlt: 'רובוט עם אוזניות עונה לשיחה שמגיעה לטלפון',
     title: 'מענה טלפוני חכם',
     shortTitle: 'מענה טלפוני חכם',
     tagline: 'תפריט הקשות ובוט AI שעונה ללקוחות',
@@ -102,7 +102,7 @@ export const SOLUTIONS_HE: Record<SolutionSlug, SolutionText> = {
     metaDescription: 'מענה טלפוני חכם לעסק: תפריט הקשות ובוט AI שעונה ללקוחות, ניתוב לפי שעות פעילות וסיכום כל שיחה במייל. פעיל 24/7, מתוחזק על ידי Tech-shure.',
   },
   'whatsapp-bot': {
-    imageAlt: 'רובוט לצד טלפון עם שיחת וואטסאפ',
+    imageAlt: 'רובוט לצד טלפון עם בועות של שיחה עם לקוחות',
     title: 'סוכן AI לוואטסאפ',
     shortTitle: 'סוכן AI לוואטסאפ',
     tagline: 'סוכן AI שנבנה לעסק שלך, עונה ללקוחות בוואטסאפ ומתחבר ל-CRM שכבר יש לך',
@@ -173,7 +173,7 @@ export const SOLUTIONS_HE: Record<SolutionSlug, SolutionText> = {
     metaDescription: 'סוכן AI לוואטסאפ שנבנה במיוחד לעסק שלך: עונה ללקוחות מיד מתוך המידע של העסק, מתחבר ל-CRM שכבר יש לך ומבצע פעולות שלמות ישירות מהוואטסאפ. פעיל 24/7, יעיל ומשתלם, מתוחזק על ידי Tech-shure.',
   },
   'crm-erp': {
-    imageAlt: 'רובוט מציג מסך של מערכת לניהול העסק עם לקוחות ולידים',
+    imageAlt: 'רובוט מציג לוח מסודר של כרטיסי לקוחות',
     title: 'מערכת CRM / ERP לניהול העסק + סליקה',
     shortTitle: 'מערכת CRM / ERP',
     tagline: 'מערכת מלאה לניהול לקוחות ולניהול העסק, שגדלה יחד איתך',
@@ -246,7 +246,7 @@ export const SOLUTIONS_HE: Record<SolutionSlug, SolutionText> = {
     metaDescription: 'מערכת CRM / ERP מלאה לניהול לקוחות ולניהול העסק: לידים, תורים, הזמנות, משימות, דשבורד, דוחות, גבייה ותשלומים. נבנית לפי העסק שלך ומתרחבת יחד איתו.',
   },
   'landing-page': {
-    imageAlt: 'רובוט מעל דף נחיתה ומיילים שנשלחים',
+    imageAlt: 'רובוט מציג דף אינטרנט נקי על המסך',
     title: 'דף נחיתה ואיסוף לידים, אוטומציית מיילים',
     shortTitle: 'דף נחיתה ומיילים',
     tagline: 'נוכחות ברשת ומיילים שיוצאים לבד',
@@ -312,7 +312,7 @@ export const SOLUTIONS_HE: Record<SolutionSlug, SolutionText> = {
     metaDescription: 'דף נחיתה מקצועי ומותאם למובייל שאוסף לידים, ואוטומציית מיילים שנשלחים ללקוחות בזמן הנכון. נבנה ומתוחזק על ידי Tech-shure.',
   },
   'custom-system': {
-    imageAlt: 'רובוט במרכז מערכות שמתחברות זו לזו',
+    imageAlt: 'רובוט מרכיב חלקים שמתחברים למערכת אחת',
     title: 'מערכת מותאמת אישית',
     shortTitle: 'מערכת מותאמת אישית',
     tagline: 'כל מערכת, לכל פלטפורמה, מורכבת כמה שהעסק שלך צריך',
@@ -386,7 +386,7 @@ export const SOLUTIONS_HE: Record<SolutionSlug, SolutionText> = {
   },
   'ai-consulting': {
     category: 'ייעוץ לעסקים',
-    imageAlt: 'רובוט חכם מנופף לשלום',
+    imageAlt: 'רובוט מסביר תהליך של כמה שלבים מחוברים',
     title: 'הטמעת AI בעסק שלכם',
     shortTitle: 'הטמעת AI בעסק',
     tagline: 'שיחת אפיון וייעוץ AI חד פעמית, בזום או אצלכם בעסק',

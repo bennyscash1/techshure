@@ -3,12 +3,13 @@
 // ./solutions.he.ts and ./solutions.en.ts, typed so both languages cover every slug and every field.
 // Prices come from ./prices.ts (shared by both languages and the chat bot) and are shown, monthly only, on the
 // /solutions list and on the sub-pages (change request 31).
-import phoneImg from '../assets/phone.webp';
-import whatsappImg from '../assets/whatsapp.webp';
-import crmImg from '../assets/crm.webp';
-import landingImg from '../assets/landing.webp';
-import emblemImg from '../assets/emblem.webp';
-import hezkiImg from '../assets/hezki.webp';
+// One illustration series for the whole site (same robot, same style, 1200x896, no text in the images).
+import phoneImg from '../assets/pages/phone-answering.webp';
+import whatsappImg from '../assets/pages/whatsapp-bot.webp';
+import crmImg from '../assets/pages/crm-erp.webp';
+import landingImg from '../assets/pages/landing-page.webp';
+import customImg from '../assets/pages/custom-system.webp';
+import consultingImg from '../assets/pages/ai-consulting.webp';
 import type { IconName } from '../components/Icon';
 import type { Lang } from '../i18n';
 import { SOLUTIONS_HE } from './solutions.he';
@@ -88,8 +89,8 @@ const BASE: SolutionBase[] = [
   { slug: 'whatsapp-bot', anchor: 'whatsapp', icon: 'chat', image: whatsappImg, allWeek: true, price: PRODUCT_PRICES.whatsapp, related: ['phone-answering', 'crm-erp', 'landing-page', 'ai-consulting'], modulesLink: '/modules#whatsapp' },
   { slug: 'crm-erp', anchor: 'crm', icon: 'db', image: crmImg, price: PRODUCT_PRICES.crm, related: ['phone-answering', 'whatsapp-bot', 'custom-system', 'ai-consulting'], modulesLink: '/modules#crm' },
   { slug: 'landing-page', anchor: 'light', icon: 'layout', image: landingImg, price: PRODUCT_PRICES.landing, related: ['whatsapp-bot', 'crm-erp', 'custom-system'], modulesLink: '/modules#landing' },
-  { slug: 'custom-system', anchor: 'custom', icon: 'code', image: emblemImg, related: ['crm-erp', 'ai-consulting', 'phone-answering', 'whatsapp-bot'], modulesLink: '/modules' },
-  { slug: 'ai-consulting', anchor: 'ai', icon: 'sparkle', image: hezkiImg, related: ['custom-system', 'crm-erp', 'whatsapp-bot'], modulesLink: '/modules' },
+  { slug: 'custom-system', anchor: 'custom', icon: 'code', image: customImg, related: ['crm-erp', 'ai-consulting', 'phone-answering', 'whatsapp-bot'], modulesLink: '/modules' },
+  { slug: 'ai-consulting', anchor: 'ai', icon: 'sparkle', image: consultingImg, related: ['custom-system', 'crm-erp', 'whatsapp-bot'], modulesLink: '/modules' },
 ];
 
 const TEXT: Record<Lang, Record<SolutionSlug, SolutionText>> = { he: SOLUTIONS_HE, en: SOLUTIONS_EN };

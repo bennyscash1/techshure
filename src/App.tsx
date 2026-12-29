@@ -14,6 +14,7 @@ import Modules from './pages/Modules';
 import SolutionPage from './pages/SolutionPage';
 import BlogList from './pages/BlogList';
 import BlogPost from './pages/BlogPost';
+import notFoundImg from './assets/pages/not-found.webp';
 
 // The blog admin is its own chunk: nothing of it loads on the public pages.
 const Admin = lazy(() => import('./pages/admin/Admin'));
@@ -41,6 +42,7 @@ function NotFound() {
       <div className="container container--narrow not-found">
         <span className="kicker" dir="ltr">404</span>
         <h1>{t.notFound.title}</h1>
+        <img src={notFoundImg} alt={t.notFound.imageAlt} className="page-art page-art--small" width={1200} height={896} loading="eager" decoding="async" />
         <Link to={lp('/')} className="btn btn-primary btn-lg">{t.notFound.back}</Link>
       </div>
     </section>
