@@ -291,7 +291,7 @@ function SolutionView({ s }: { s: Solution }) {
               )}
             </div>
             <TiltCard className="sol-hero-art">
-              <img src={s.image} alt={s.imageAlt} width={640} height={640} />
+              <img src={s.image} alt={s.imageAlt} width={1200} height={896} loading="eager" decoding="async" />
             </TiltCard>
           </div>
         </div>

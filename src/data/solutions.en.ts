@@ -39,7 +39,7 @@ const SHARED_STEPS_END = [
 
 export const SOLUTIONS_EN: Record<SolutionSlug, SolutionText> = {
   'phone-answering': {
-    imageAlt: 'A robot with a headset answering phone calls',
+    imageAlt: 'A robot with a headset answering a call coming in on a phone',
     title: 'Smart phone answering',
     shortTitle: 'Smart phone answering',
     tagline: 'Two ways to answer your customers on the phone, at the same price',
@@ -153,7 +153,7 @@ export const SOLUTIONS_EN: Record<SolutionSlug, SolutionText> = {
   },
 
   'whatsapp-bot': {
-    imageAlt: 'A robot next to a phone showing a WhatsApp chat',
+    imageAlt: 'A robot next to a phone with chat bubbles from customers',
     title: 'WhatsApp AI Agent',
     shortTitle: 'WhatsApp AI Agent',
     tagline: 'An AI Agent built for your business, answering customers on WhatsApp and connecting to the CRM you already have',
@@ -225,7 +225,7 @@ export const SOLUTIONS_EN: Record<SolutionSlug, SolutionText> = {
   },
 
   'crm-erp': {
-    imageAlt: 'A robot presenting a business management system screen with customers and leads',
+    imageAlt: 'A robot presenting a tidy board of customer cards',
     title: 'CRM / ERP system to run your business + payments',
     shortTitle: 'CRM / ERP system',
     tagline: 'A complete system to manage your customers and run your business, that grows with you',
@@ -299,7 +299,7 @@ export const SOLUTIONS_EN: Record<SolutionSlug, SolutionText> = {
   },
 
   'landing-page': {
-    imageAlt: 'A robot above a landing page with emails being sent',
+    imageAlt: 'A robot presenting a clean web page on a screen',
     title: 'Landing page and lead capture, email automation',
     shortTitle: 'Landing page and emails',
     tagline: 'An online presence and emails that go out on their own',
@@ -366,7 +366,7 @@ export const SOLUTIONS_EN: Record<SolutionSlug, SolutionText> = {
   },
 
   'custom-system': {
-    imageAlt: 'A robot at the center of systems connecting to each other',
+    imageAlt: 'A robot fitting pieces together into one system',
     title: 'Custom system',
     shortTitle: 'Custom system',
     tagline: 'Any system, for any platform, as advanced as your business needs',
@@ -441,7 +441,7 @@ export const SOLUTIONS_EN: Record<SolutionSlug, SolutionText> = {
 
   'ai-consulting': {
     category: 'Business consulting',
-    imageAlt: 'A smart robot waving hello',
+    imageAlt: 'A robot explaining a path of connected steps',
     title: 'AI implementation for your business',
     shortTitle: 'AI for your business',
     tagline: 'A one-time AI characterization and consulting session, on Zoom or at your business',

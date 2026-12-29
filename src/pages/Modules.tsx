@@ -6,6 +6,7 @@ import { getOffer } from '../data/offer';
 import { SplitWords, useSpotlight } from '../components/Motion';
 import { useLang } from '../i18n';
 import { useSeo } from '../i18n/seo';
+import modulesImg from '../assets/pages/modules.webp';
 
 export default function Modules() {
   const { lang, t, lp } = useLang();
@@ -38,6 +39,7 @@ export default function Modules() {
               <Link to={lp('/solutions/custom-system')}>{c.customLink}</Link>
             </span>
           </p>
+          <img src={modulesImg} alt={c.imageAlt} className="page-art" width={1200} height={896} loading="lazy" decoding="async" />
         </div>
       </section>
 

@@ -58,6 +58,7 @@ export const he = {
   notFound: {
     title: 'העמוד לא נמצא',
     back: 'חזרה לדף הבית',
+    imageAlt: 'רובוט עם זכוכית מגדלת מחפש את הדרך',
   },
 
   home: {
@@ -124,6 +125,7 @@ export const he = {
 
   modules: {
     kicker: 'מודולים',
+    imageAlt: 'רובוט מציג אריחים של כלים לבחירה',
     titleLabel: 'מה מקבלים בכל כלי, בדיוק',
     titleA: 'מה מקבלים בכל כלי,',
     titleB: 'בדיוק',
