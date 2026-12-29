@@ -297,6 +297,7 @@ function SolutionView({ s }: { s: Solution }) {
         </div>
       </section>
 
+      {phone && <PhoneFit fit={phone.fit} />}
       {phone && <DemoCall />}
 
       {!phone && (
@@ -484,7 +485,7 @@ function PhoneSwitch({ p, scale }: { p: PhoneTabs; scale?: string }) {
   );
 }
 
-/** One tab: a short description, the price card (same layout for both), the trial line (smart bot), one button. */
+/** One tab: a short description, the price card (same layout for both), the trial line (smart bot), one button, then how it works and a sample call. */
 function PhonePanel({ tab, p, scale }: { tab: PhoneTab; p: PhoneTabs; scale?: string }) {
   const { lang, t } = useLang();
   const c = t.solutionPage;
@@ -512,7 +513,71 @@ function PhonePanel({ tab, p, scale }: { tab: PhoneTab; p: PhoneTabs; scale?: st
       <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="btn btn-accent phone-cta">
         <Icon name="chat" size={18} /> {c.talk}
       </a>
+      <div className="phone-how">
+        <h2 className="phone-how-title">{p.howTitle}</h2>
+        <ul className="phone-how-list">
+          {tab.how.map((h) => (
+            <li key={h.title} className="phone-how-item">
+              <span className="card-icon"><Icon name={h.icon} size={20} /></span>
+              <span className="phone-how-copy">
+                <strong>{h.title}</strong>
+                <span><NoWrapNumbers text={h.text} /></span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <figure className="phone-example">
+          <figcaption className="phone-example-title">{p.exampleTitle}</figcaption>
+          <ol className="phone-example-lines">
+            {tab.example.map((l, i) => (
+              <li key={i} className={`phone-line phone-line--${l.who}`}>
+                <span className="phone-line-who">{l.label}</span>
+                {l.who === 'key' ? (
+                  <span className="phone-line-key" dir="ltr">{l.text}</span>
+                ) : (
+                  <span className="phone-line-text"><NoWrapNumbers text={l.text} /></span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </figure>
+      </div>
     </>
+  );
+}
+
+/** Keeps every number (with what is glued to it, like "ב-16:00." or "4:00 PM") on one line. */
+const NUMBER_CHUNK = /\S*\d\S*(?: [AP]M\S*)?/g;
+function NoWrapNumbers({ text }: { text: string }) {
+  const parts: (string | JSX.Element)[] = [];
+  let last = 0;
+  for (const m of text.matchAll(NUMBER_CHUNK)) {
+    const at = m.index ?? 0;
+    parts.push(text.slice(last, at), <span key={at} className="nowrap">{m[0]}</span>);
+    last = at + m[0].length;
+  }
+  parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
+/** Shared, once, between the tabs and the demo call: when each option fits. */
+function PhoneFit({ fit }: { fit: PhoneTabs['fit'] }) {
+  return (
+    <section className="section section--tight phone-fit">
+      <div className="container">
+        <div className="phone-fit-box">
+          <h2 className="phone-fit-title">{fit.title}</h2>
+          <ul className="phone-fit-list">
+            {fit.items.map((f) => (
+              <li key={f.label} className="phone-fit-item">
+                <strong className="phone-fit-label">{f.label}</strong>
+                <p>{f.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }
 

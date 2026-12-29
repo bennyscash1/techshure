@@ -53,17 +53,45 @@ export const SOLUTIONS_EN: Record<SolutionSlug, SolutionText> = {
       listLabel: 'Type of phone answering',
       setupLabel: 'Free setup',
       packLabel: 'Starter package',
+      howTitle: 'How it works',
+      exampleTitle: 'A sample call',
+      fit: {
+        title: 'Which one fits your business?',
+        items: [
+          { label: 'Key-press menu', text: 'When most calls are about a few fixed things, and a short, clear menu is enough.' },
+          { label: 'Smart bot', text: 'When customers ask lots of different questions and want an answer without waiting for you.' },
+        ],
+      },
       ivr: {
         label: 'Key-press menu',
         sub: 'Your customer presses a key and reaches the right place',
-        text: 'Every call is answered right away, even when you are busy. After the call, a summary lands in your email.',
+        text: 'You choose the options in the menu, and we set everything up.',
         fine: 'Up to 5 key presses, no API interface',
+        how: [
+          { icon: 'phone', title: 'Answers right away', text: 'Every call is picked up on the first ring, 24/7.' },
+          { icon: 'route', title: 'Each key leads somewhere else', text: 'To your phone, to a team member or to recorded info.' },
+          { icon: 'mail', title: 'Summary by email', text: 'After every call you know who called and what they chose.' },
+        ],
+        example: [
+          { who: 'biz', label: 'System', text: "Hello, you've reached [Business name]. To book an appointment, press 1. For opening hours, press 2. To speak with someone, press 3." },
+          { who: 'key', label: 'Caller presses', text: '1' },
+          { who: 'biz', label: 'System', text: 'Thanks, transferring you to appointments now.' },
+        ],
       },
       ai: {
         label: 'Smart bot',
         sub: 'Your customer talks, the bot understands and answers',
-        text: "You decide what the bot knows, and we write it with you. Your customer doesn't wait in line or hunt for keys.",
+        text: "Your customer doesn't wait in line or hunt for keys.",
         trial: 'Want to try it before you decide? We can set up a free trial for you.',
+        how: [
+          { icon: 'chat', title: 'Understands free speech', text: 'Your customer says what they need, in their own words.' },
+          { icon: 'book', title: 'Answers from what we wrote together', text: 'You decide what the bot knows: services, prices and common questions.' },
+          { icon: 'calendar', title: 'Books appointments or logs requests', text: 'And the details reach you, neatly organized.' },
+        ],
+        example: [
+          { who: 'caller', label: 'Caller', text: 'Hi, can I book an appointment for Tuesday afternoon?' },
+          { who: 'biz', label: 'Bot', text: 'Sure, I have 4:00 PM or 5:30 PM. Which works for you?' },
+        ],
       },
     },
     benefits: [

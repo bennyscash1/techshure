@@ -90,6 +90,10 @@ export type PhoneTab = {
   fine?: string;
   /** Free trial line (the smart bot only). */
   trial?: string;
+  /** "How it works": two or three short points under the button. */
+  how: IconItem[];
+  /** A short sample call. `biz` is the system or bot, `caller` speaks, `key` is a key press (text = the key). */
+  example: { who: 'biz' | 'caller' | 'key'; label: string; text: string }[];
 };
 
 export type PhoneTabs = {
@@ -97,6 +101,12 @@ export type PhoneTabs = {
   listLabel: string;
   setupLabel: string;
   packLabel: string;
+  /** Heading of the "how it works" block in each tab. */
+  howTitle: string;
+  /** Small label above the sample call in each tab. */
+  exampleTitle: string;
+  /** Shared, shown once under the tabs: when each option fits. Does not repeat the price or the tab points. */
+  fit: { title: string; items: { label: string; text: string }[] };
   ivr: PhoneTab;
   ai: PhoneTab;
 };

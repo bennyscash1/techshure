@@ -891,6 +891,46 @@ a.launch-badge, a.launch-badge:hover { text-decoration: none; color: var(--navy-
 .phone-trial { margin: 18px 0 0; font-weight: 700; color: var(--navy); }
 .phone-cta { margin-top: 18px; }
 
+/* How it works, inside each tab under the button: the icon rows of the feature cards, then a short sample call. */
+.nowrap { white-space: nowrap; }
+.phone-how { max-width: 34rem; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.phone-how-title { font-size: 1.15rem; margin: 0 0 14px; }
+.phone-how-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.phone-how-item { display: flex; align-items: flex-start; gap: 12px; }
+.phone-how-item .card-icon { margin: 0; width: 40px; height: 40px; border-radius: 12px; flex: none; }
+.phone-how-copy { display: grid; gap: 1px; line-height: 1.45; padding-top: 1px; min-width: 0; }
+.phone-how-copy strong { color: var(--navy); font-size: 1rem; }
+.phone-how-copy > span { color: var(--muted); font-size: 0.95rem; }
+
+.phone-example { margin: 22px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 16px; box-shadow: var(--shadow); }
+.phone-example-title { margin: 0 0 10px; font-size: 0.84rem; font-weight: 700; color: var(--cyan-deep); }
+.phone-example-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.phone-line { display: grid; gap: 3px; max-width: 88%; }
+.phone-line--biz { justify-self: start; }
+.phone-line--caller, .phone-line--key { justify-self: end; justify-items: end; }
+.phone-line-who { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+.phone-line-text { padding: 8px 13px; border-radius: 14px; font-size: 0.97rem; line-height: 1.5; color: var(--navy); }
+.phone-line--biz .phone-line-text { background: var(--cyan-soft); border-start-start-radius: 4px; }
+.phone-line--caller .phone-line-text { background: var(--sand); border-start-end-radius: 4px; }
+.phone-line-key {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px;
+  background: #fff; border: 2px solid var(--cyan-deep); color: var(--cyan-deep); font-weight: 800; font-size: 1.1rem; line-height: 1;
+}
+
+/* Shared, once, under the tabs: when each option fits. */
+.phone-fit { padding-top: 8px; }
+.phone-fit-box { max-width: 880px; margin-inline: auto; }
+.phone-fit-title { font-size: clamp(1.3rem, 4vw, 1.6rem); margin: 0 0 14px; }
+.phone-fit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+@media (min-width: 640px) { .phone-fit-list { grid-template-columns: 1fr 1fr; gap: 16px; } }
+.phone-fit-item { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px 18px; box-shadow: var(--shadow); }
+.phone-fit-label { display: block; color: var(--navy); font-size: 1.05rem; margin-bottom: 4px; }
+.phone-fit-label::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan-deep);
+  vertical-align: 0.12em; margin-inline-end: 0.45rem;
+}
+.phone-fit-item p { margin: 0; color: var(--muted); font-size: 0.98rem; line-height: 1.55; }
+
 @media (prefers-reduced-motion: reduce) {
   .sol-hero .hero-copy > .phone-tabs, .phone-panel.is-active { animation: none; }
   .phone-switch-tab { transition: none; }
